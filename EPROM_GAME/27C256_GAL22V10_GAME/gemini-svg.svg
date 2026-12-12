@@ -1,0 +1,458 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1020" width="1440" height="1020">
+  <defs>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="arr-vr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#92400e" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1440" height="1020" fill="#f8fafc" />
+  <rect x="10" y="10" width="1420" height="1000" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <rect x="20" y="18" width="1400" height="68" rx="8" fill="#0f172a" />
+  <text x="40" y="48" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">GAL22V10D 内部等価回路図 (Internal Equivalent Schematic)</text>
+  <text x="40" y="71" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" fill="#94a3b8">Project: 2-Chip EPROM-Only 4-in-1 Mini Game Machine | U2: GAL22V10D-25LP (g22v10) | Source: gal22v10_latch_osc_v0.01.pld | v0.02</text>
+
+  
+  <rect x="24" y="98" width="998" height="158" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.4" stroke-dasharray="5 3" />
+  <text x="38" y="117" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#92400e">外部RC発振部品 &amp; クロック配線 (External RC Oscillator: 10–15Hz &amp; CLK Jumper)</text>
+
+  
+  <rect x="250" y="272" width="540" height="722" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.2" stroke-dasharray="8 4" />
+  <rect x="395" y="259" width="250" height="26" rx="13" fill="#1e293b" />
+  <text x="520" y="276" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">U2: GAL22V10D 内部等価回路</text>
+
+  
+  <rect x="274" y="292" width="492" height="130" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4" />
+  <text x="288" y="311" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#9a3412">① 発振用 2段インバータ (Combinational OLMC × 2 / 74HC04 相当)</text>
+
+  <line x1="264" y1="350" x2="365" y2="350" stroke="#ea580c" stroke-width="2" />
+  <polygon points="365,332 365,368 405,350" fill="#ffffff" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round" />
+  <circle cx="411" cy="350" r="6" fill="#ffffff" stroke="#c2410c" stroke-width="1.8" />
+  <text x="379" y="354" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#c2410c" text-anchor="middle">INV1</text>
+  <text x="387" y="327" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#9a3412" text-anchor="middle">OSC1 = !OSC_IN</text>
+  <line x1="417" y1="350" x2="776" y2="350" stroke="#ea580c" stroke-width="2" />
+
+  
+  <circle cx="485" cy="350" r="3.8" fill="#ea580c" />
+  <polyline points="485,350 485,398 555,398" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" />
+  <text x="476" y="388" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#9a3412" text-anchor="end">内部帰還</text>
+  <text x="476" y="402" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#9a3412" text-anchor="end">(OLMC FB)</text>
+
+  <polygon points="555,380 555,416 595,398" fill="#ffffff" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round" />
+  <circle cx="601" cy="398" r="6" fill="#ffffff" stroke="#c2410c" stroke-width="1.8" />
+  <text x="569" y="402" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#c2410c" text-anchor="middle">INV2</text>
+  <text x="577" y="375" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#9a3412" text-anchor="middle">OSC2 = !OSC1</text>
+  <line x1="607" y1="398" x2="776" y2="398" stroke="#ea580c" stroke-width="2" />
+
+  
+  <rect x="236" y="341" width="28" height="18" rx="4" fill="#ea580c" />
+  <text x="250" y="354" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="270" y="344" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#c2410c">OSC_IN</text>
+
+  <rect x="776" y="341" width="28" height="18" rx="4" fill="#ea580c" />
+  <text x="790" y="354" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">22</text>
+  <text x="770" y="344" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#c2410c" text-anchor="end">OSC1</text>
+
+  <rect x="776" y="389" width="28" height="18" rx="4" fill="#ea580c" />
+  <text x="790" y="402" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">23</text>
+  <text x="770" y="392" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#c2410c" text-anchor="end">OSC2</text>
+
+  
+  
+  <polyline points="236,350 165,350 165,200 515,200" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 3" stroke-linejoin="round" />
+  <rect x="303" y="192" width="54" height="16" rx="2" fill="#ffffff" stroke="#92400e" stroke-width="1.8" />
+  <text x="330" y="186" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Rs 1kΩ</text>
+  <text x="157" y="354" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#92400e" text-anchor="end">RC発振入力</text>
+
+  
+  <polyline points="804,350 862,350 862,232 515,232 515,200" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 3" stroke-linejoin="round" />
+  
+  <rect x="583" y="224" width="50" height="16" rx="2" fill="#ffffff" stroke="#92400e" stroke-width="1.8" />
+  <text x="608" y="218" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">470Ω</text>
+  
+  <rect x="724" y="224" width="56" height="16" rx="2" fill="#ffffff" stroke="#92400e" stroke-width="1.8" />
+  <line x1="730" y1="248" x2="774" y2="216" stroke="#92400e" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-vr)" />
+  <text x="752" y="210" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">VR 2k–5kΩ</text>
+  <text x="870" y="354" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#92400e">INV1出力</text>
+
+  
+  <polyline points="804,398 936,398 936,166 515,166 515,200" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 3" stroke-linejoin="round" />
+  <rect x="673" y="154" width="14" height="24" fill="#fefce8" />
+  <line x1="675" y1="155" x2="675" y2="177" stroke="#92400e" stroke-width="2.4" />
+  <line x1="685" y1="155" x2="685" y2="177" stroke="#92400e" stroke-width="2.4" />
+  <text x="680" y="151" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">C 22–47µF (NP)</text>
+  <circle cx="936" cy="398" r="4" fill="#d97706" />
+  <text x="814" y="414" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#92400e">INV2出力 / CLK源</text>
+
+  
+  <circle cx="515" cy="200" r="4.5" fill="#92400e" />
+  <text x="505" y="190" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#92400e" text-anchor="end">Node X</text>
+
+  
+  <polyline points="936,398 994,398 994,130 80,130 80,474 234,474" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 3" stroke-linejoin="round" marker-end="url(#arr-orange)" />
+  <rect x="740" y="120" width="218" height="20" rx="4" fill="#fefce8" stroke="#eab308" stroke-width="1" />
+  <text x="849" y="134" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Pin 23 → Pin 1 外部直結 (CLK)</text>
+
+  
+  <rect x="274" y="432" width="492" height="456" rx="8" fill="#f0f9ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="288" y="452" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a">② 8ビット Dフリップフロップ・ラッチ (Registered OLMC × 8 / 74HC574 相当)</text>
+
+  
+  <polyline points="264,474 365,474 365,848" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" />
+  <rect x="236" y="465" width="28" height="18" rx="4" fill="#ea580c" />
+  <text x="250" y="478" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="270" y="469" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#c2410c">CLK</text>
+  <text x="228" y="466" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#92400e" text-anchor="end">共通クロック入力</text>
+  <text x="375" y="478" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#c2410c">共通CLKバス (立上りエッジ駆動)</text>
+
+  
+  <line x1="196" y1="502" x2="234" y2="502" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="190" y="506" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#1e3a8a" text-anchor="end">27C256 Pin 11 (DQ0)</text>
+  <line x1="360" y1="502" x2="370" y2="502" stroke="#f0f9ff" stroke-width="6" />
+  <line x1="264" y1="502" x2="456" y2="502" stroke="#2563eb" stroke-width="2" />
+  <circle cx="365" cy="519" r="3.4" fill="#ea580c" />
+  <line x1="365" y1="519" x2="456" y2="519" stroke="#ea580c" stroke-width="2" />
+  <rect x="456" y="492.5" width="144" height="35" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+  <text x="464" y="506" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">D</text>
+  <polygon points="456,514 465,519 456,524" fill="none" stroke="#ea580c" stroke-width="1.6" />
+  <text x="590" y="514" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="end">Q</text>
+  <text x="528" y="508" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">D-FF 0</text>
+  <text x="528" y="522" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Q0.d = D0</text>
+  <line x1="600" y1="510" x2="776" y2="510" stroke="#059669" stroke-width="2" />
+  <line x1="804" y1="510" x2="836" y2="510" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)" />
+  <text x="844" y="514" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#065f46">27C256 Pin 10 (A0) + LED0</text>
+  <rect x="236" y="493" width="28" height="18" rx="4" fill="#2563eb" />
+  <text x="250" y="506" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+  <text x="270" y="498" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">D0</text>
+  <rect x="776" y="501" width="28" height="18" rx="4" fill="#059669" />
+  <text x="790" y="514" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">21</text>
+  <text x="770" y="506" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#047857" text-anchor="end">Q0</text>
+
+  
+  <line x1="196" y1="549" x2="234" y2="549" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="190" y="553" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#1e3a8a" text-anchor="end">27C256 Pin 12 (DQ1)</text>
+  <line x1="360" y1="549" x2="370" y2="549" stroke="#f0f9ff" stroke-width="6" />
+  <line x1="264" y1="549" x2="456" y2="549" stroke="#2563eb" stroke-width="2" />
+  <circle cx="365" cy="566" r="3.4" fill="#ea580c" />
+  <line x1="365" y1="566" x2="456" y2="566" stroke="#ea580c" stroke-width="2" />
+  <rect x="456" y="539.5" width="144" height="35" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+  <text x="464" y="553" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">D</text>
+  <polygon points="456,561 465,566 456,571" fill="none" stroke="#ea580c" stroke-width="1.6" />
+  <text x="590" y="561" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="end">Q</text>
+  <text x="528" y="555" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">D-FF 1</text>
+  <text x="528" y="569" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Q1.d = D1</text>
+  <line x1="600" y1="557" x2="776" y2="557" stroke="#059669" stroke-width="2" />
+  <line x1="804" y1="557" x2="836" y2="557" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)" />
+  <text x="844" y="561" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#065f46">27C256 Pin 9  (A1) + LED1</text>
+  <rect x="236" y="540" width="28" height="18" rx="4" fill="#2563eb" />
+  <text x="250" y="553" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+  <text x="270" y="545" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">D1</text>
+  <rect x="776" y="548" width="28" height="18" rx="4" fill="#059669" />
+  <text x="790" y="561" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">20</text>
+  <text x="770" y="553" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#047857" text-anchor="end">Q1</text>
+
+  
+  <line x1="196" y1="596" x2="234" y2="596" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="190" y="600" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#1e3a8a" text-anchor="end">27C256 Pin 13 (DQ2)</text>
+  <line x1="360" y1="596" x2="370" y2="596" stroke="#f0f9ff" stroke-width="6" />
+  <line x1="264" y1="596" x2="456" y2="596" stroke="#2563eb" stroke-width="2" />
+  <circle cx="365" cy="613" r="3.4" fill="#ea580c" />
+  <line x1="365" y1="613" x2="456" y2="613" stroke="#ea580c" stroke-width="2" />
+  <rect x="456" y="586.5" width="144" height="35" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+  <text x="464" y="600" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">D</text>
+  <polygon points="456,608 465,613 456,618" fill="none" stroke="#ea580c" stroke-width="1.6" />
+  <text x="590" y="608" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="end">Q</text>
+  <text x="528" y="602" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">D-FF 2</text>
+  <text x="528" y="616" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Q2.d = D2</text>
+  <line x1="600" y1="604" x2="776" y2="604" stroke="#059669" stroke-width="2" />
+  <line x1="804" y1="604" x2="836" y2="604" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)" />
+  <text x="844" y="608" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#065f46">27C256 Pin 8  (A2) + LED2</text>
+  <rect x="236" y="587" width="28" height="18" rx="4" fill="#2563eb" />
+  <text x="250" y="600" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="270" y="592" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">D2</text>
+  <rect x="776" y="595" width="28" height="18" rx="4" fill="#059669" />
+  <text x="790" y="608" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">19</text>
+  <text x="770" y="600" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#047857" text-anchor="end">Q2</text>
+
+  
+  <line x1="196" y1="643" x2="234" y2="643" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="190" y="647" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#1e3a8a" text-anchor="end">27C256 Pin 15 (DQ3)</text>
+  <line x1="360" y1="643" x2="370" y2="643" stroke="#f0f9ff" stroke-width="6" />
+  <line x1="264" y1="643" x2="456" y2="643" stroke="#2563eb" stroke-width="2" />
+  <circle cx="365" cy="660" r="3.4" fill="#ea580c" />
+  <line x1="365" y1="660" x2="456" y2="660" stroke="#ea580c" stroke-width="2" />
+  <rect x="456" y="633.5" width="144" height="35" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+  <text x="464" y="647" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">D</text>
+  <polygon points="456,655 465,660 456,665" fill="none" stroke="#ea580c" stroke-width="1.6" />
+  <text x="590" y="655" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="end">Q</text>
+  <text x="528" y="649" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">D-FF 3</text>
+  <text x="528" y="663" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Q3.d = D3</text>
+  <line x1="600" y1="651" x2="776" y2="651" stroke="#059669" stroke-width="2" />
+  <line x1="804" y1="651" x2="836" y2="651" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)" />
+  <text x="844" y="655" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#065f46">27C256 Pin 7  (A3) + LED3</text>
+  <rect x="236" y="634" width="28" height="18" rx="4" fill="#2563eb" />
+  <text x="250" y="647" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+  <text x="270" y="639" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">D3</text>
+  <rect x="776" y="642" width="28" height="18" rx="4" fill="#059669" />
+  <text x="790" y="655" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">18</text>
+  <text x="770" y="647" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#047857" text-anchor="end">Q3</text>
+
+  
+  <line x1="196" y1="690" x2="234" y2="690" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="190" y="694" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#1e3a8a" text-anchor="end">27C256 Pin 16 (DQ4)</text>
+  <line x1="360" y1="690" x2="370" y2="690" stroke="#f0f9ff" stroke-width="6" />
+  <line x1="264" y1="690" x2="456" y2="690" stroke="#2563eb" stroke-width="2" />
+  <circle cx="365" cy="707" r="3.4" fill="#ea580c" />
+  <line x1="365" y1="707" x2="456" y2="707" stroke="#ea580c" stroke-width="2" />
+  <rect x="456" y="680.5" width="144" height="35" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+  <text x="464" y="694" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">D</text>
+  <polygon points="456,702 465,707 456,712" fill="none" stroke="#ea580c" stroke-width="1.6" />
+  <text x="590" y="702" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="end">Q</text>
+  <text x="528" y="696" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">D-FF 4</text>
+  <text x="528" y="710" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Q4.d = D4</text>
+  <line x1="600" y1="698" x2="776" y2="698" stroke="#059669" stroke-width="2" />
+  <line x1="804" y1="698" x2="836" y2="698" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)" />
+  <text x="844" y="702" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#065f46">27C256 Pin 6  (A4) + LED4</text>
+  <rect x="236" y="681" width="28" height="18" rx="4" fill="#2563eb" />
+  <text x="250" y="694" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="270" y="686" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">D4</text>
+  <rect x="776" y="689" width="28" height="18" rx="4" fill="#059669" />
+  <text x="790" y="702" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">17</text>
+  <text x="770" y="694" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#047857" text-anchor="end">Q4</text>
+
+  
+  <line x1="196" y1="737" x2="234" y2="737" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="190" y="741" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#1e3a8a" text-anchor="end">27C256 Pin 17 (DQ5)</text>
+  <line x1="360" y1="737" x2="370" y2="737" stroke="#f0f9ff" stroke-width="6" />
+  <line x1="264" y1="737" x2="456" y2="737" stroke="#2563eb" stroke-width="2" />
+  <circle cx="365" cy="754" r="3.4" fill="#ea580c" />
+  <line x1="365" y1="754" x2="456" y2="754" stroke="#ea580c" stroke-width="2" />
+  <rect x="456" y="727.5" width="144" height="35" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+  <text x="464" y="741" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">D</text>
+  <polygon points="456,749 465,754 456,759" fill="none" stroke="#ea580c" stroke-width="1.6" />
+  <text x="590" y="749" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="end">Q</text>
+  <text x="528" y="743" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">D-FF 5</text>
+  <text x="528" y="757" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Q5.d = D5</text>
+  <line x1="600" y1="745" x2="776" y2="745" stroke="#059669" stroke-width="2" />
+  <line x1="804" y1="745" x2="836" y2="745" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)" />
+  <text x="844" y="749" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#065f46">27C256 Pin 5  (A5)</text>
+  <rect x="236" y="728" width="28" height="18" rx="4" fill="#2563eb" />
+  <text x="250" y="741" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="270" y="733" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">D5</text>
+  <rect x="776" y="736" width="28" height="18" rx="4" fill="#059669" />
+  <text x="790" y="749" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">16</text>
+  <text x="770" y="741" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#047857" text-anchor="end">Q5</text>
+
+  
+  <line x1="196" y1="784" x2="234" y2="784" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="190" y="788" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#1e3a8a" text-anchor="end">27C256 Pin 18 (DQ6)</text>
+  <line x1="360" y1="784" x2="370" y2="784" stroke="#f0f9ff" stroke-width="6" />
+  <line x1="264" y1="784" x2="456" y2="784" stroke="#2563eb" stroke-width="2" />
+  <circle cx="365" cy="801" r="3.4" fill="#ea580c" />
+  <line x1="365" y1="801" x2="456" y2="801" stroke="#ea580c" stroke-width="2" />
+  <rect x="456" y="774.5" width="144" height="35" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+  <text x="464" y="788" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">D</text>
+  <polygon points="456,796 465,801 456,806" fill="none" stroke="#ea580c" stroke-width="1.6" />
+  <text x="590" y="796" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="end">Q</text>
+  <text x="528" y="790" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">D-FF 6</text>
+  <text x="528" y="804" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Q6.d = D6</text>
+  <line x1="600" y1="792" x2="776" y2="792" stroke="#059669" stroke-width="2" />
+  <line x1="804" y1="792" x2="836" y2="792" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)" />
+  <text x="844" y="796" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#065f46">27C256 Pin 4  (A6)</text>
+  <rect x="236" y="775" width="28" height="18" rx="4" fill="#2563eb" />
+  <text x="250" y="788" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="270" y="780" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">D6</text>
+  <rect x="776" y="783" width="28" height="18" rx="4" fill="#059669" />
+  <text x="790" y="796" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">15</text>
+  <text x="770" y="788" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#047857" text-anchor="end">Q6</text>
+
+  
+  <line x1="196" y1="831" x2="234" y2="831" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="190" y="835" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#1e3a8a" text-anchor="end">27C256 Pin 19 (DQ7)</text>
+  <line x1="360" y1="831" x2="370" y2="831" stroke="#f0f9ff" stroke-width="6" />
+  <line x1="264" y1="831" x2="456" y2="831" stroke="#2563eb" stroke-width="2" />
+  <circle cx="365" cy="848" r="3.4" fill="#ea580c" />
+  <line x1="365" y1="848" x2="456" y2="848" stroke="#ea580c" stroke-width="2" />
+  <rect x="456" y="821.5" width="144" height="35" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+  <text x="464" y="835" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">D</text>
+  <polygon points="456,843 465,848 456,853" fill="none" stroke="#ea580c" stroke-width="1.6" />
+  <text x="590" y="843" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="end">Q</text>
+  <text x="528" y="837" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">D-FF 7</text>
+  <text x="528" y="851" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Q7.d = D7</text>
+  <line x1="600" y1="839" x2="776" y2="839" stroke="#059669" stroke-width="2" />
+  <line x1="804" y1="839" x2="836" y2="839" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)" />
+  <text x="844" y="843" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#065f46">27C256 Pin 3  (A7)</text>
+  <rect x="236" y="822" width="28" height="18" rx="4" fill="#2563eb" />
+  <text x="250" y="835" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="270" y="827" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">D7</text>
+  <rect x="776" y="830" width="28" height="18" rx="4" fill="#059669" />
+  <text x="790" y="843" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">14</text>
+  <text x="770" y="835" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#047857" text-anchor="end">Q7</text>
+
+  
+  <rect x="274" y="898" width="492" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="288" y="918" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#334155">③ 電源・未使用ピン (Power &amp; Unused Inputs)</text>
+
+  <rect x="236" y="931" width="28" height="18" rx="4" fill="#334155" />
+  <text x="250" y="944" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">12</text>
+  <text x="270" y="944" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#334155">GND (0V)</text>
+  <text x="228" y="944" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155" text-anchor="end">電源グランド</text>
+
+  <rect x="236" y="957" width="28" height="18" rx="4" fill="#64748b" />
+  <text x="250" y="970" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+  <text x="270" y="970" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#475569">Pin 11, 13: 未使用入力 (基板上でGND接続)</text>
+
+  <rect x="776" y="931" width="28" height="18" rx="4" fill="#dc2626" />
+  <text x="790" y="944" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">24</text>
+  <text x="770" y="944" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="end">VCC (+5V)</text>
+  <text x="812" y="944" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#b91c1c">+5V (0.1µF デカップリング)</text>
+
+  <rect x="776" y="957" width="28" height="18" rx="4" fill="#64748b" />
+  <text x="790" y="970" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">13</text>
+  <text x="770" y="970" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569" text-anchor="end">UNUSED</text>
+  <text x="812" y="970" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#64748b">→ GND接続</text>
+
+  
+  <rect x="1042" y="98" width="378" height="468" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="1058" y="124" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#0f172a">物理ピン配置 (DIP-24 Top View)</text>
+  <text x="1058" y="143" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">Lattice GAL22V10D-25LP (24-Pin Slim DIP)</text>
+
+  <rect x="1164" y="158" width="134" height="362" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+  <path d="M 1215,158 A 16 16 0 0 0 1247,158" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+  <text x="1231" y="328" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">GAL22V10D</text>
+  <text x="1231" y="348" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" fill="#94a3b8" text-anchor="middle">U2 (g22v10)</text>
+  <text x="1231" y="368" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10" fill="#64748b" text-anchor="middle">v0.02</text>
+
+  
+  <rect x="1150" y="175" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="186" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">1</text>
+  <text x="1144" y="186" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="end">CLK</text>
+  <rect x="1298" y="175" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="186" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">24</text>
+  <text x="1318" y="186" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#dc2626">VCC(+5V)</text>
+
+  <rect x="1150" y="203.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="214.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">2</text>
+  <text x="1144" y="214.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="end">OSC_IN</text>
+  <rect x="1298" y="203.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="214.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">23</text>
+  <text x="1318" y="214.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#ea580c">OSC2</text>
+
+  <rect x="1150" y="232" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="243" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">3</text>
+  <text x="1144" y="243" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">D6</text>
+  <rect x="1298" y="232" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="243" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">22</text>
+  <text x="1318" y="243" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#ea580c">OSC1</text>
+
+  <rect x="1150" y="260.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="271.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">4</text>
+  <text x="1144" y="271.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">D7</text>
+  <rect x="1298" y="260.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="271.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">21</text>
+  <text x="1318" y="271.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#059669">Q0/LED0</text>
+
+  <rect x="1150" y="289" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="300" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">5</text>
+  <text x="1144" y="300" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">D5</text>
+  <rect x="1298" y="289" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="300" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">20</text>
+  <text x="1318" y="300" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#059669">Q1/LED1</text>
+
+  <rect x="1150" y="317.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="328.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">6</text>
+  <text x="1144" y="328.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">D4</text>
+  <rect x="1298" y="317.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="328.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">19</text>
+  <text x="1318" y="328.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#059669">Q2/LED2</text>
+
+  <rect x="1150" y="346" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="357" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">7</text>
+  <text x="1144" y="357" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">D3</text>
+  <rect x="1298" y="346" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="357" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">18</text>
+  <text x="1318" y="357" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#059669">Q3/LED3</text>
+
+  <rect x="1150" y="374.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="385.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">8</text>
+  <text x="1144" y="385.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">D2</text>
+  <rect x="1298" y="374.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="385.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">17</text>
+  <text x="1318" y="385.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#059669">Q4/LED4</text>
+
+  <rect x="1150" y="403" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="414" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">9</text>
+  <text x="1144" y="414" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">D1</text>
+  <rect x="1298" y="403" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="414" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">16</text>
+  <text x="1318" y="414" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#059669">Q5</text>
+
+  <rect x="1150" y="431.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="442.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">10</text>
+  <text x="1144" y="442.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">D0</text>
+  <rect x="1298" y="431.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="442.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">15</text>
+  <text x="1318" y="442.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#059669">Q6</text>
+
+  <rect x="1150" y="460" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="471" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">11</text>
+  <text x="1144" y="471" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="end">NC→GND</text>
+  <rect x="1298" y="460" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="471" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">14</text>
+  <text x="1318" y="471" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#059669">Q7</text>
+
+  <rect x="1150" y="488.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1179" y="499.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">12</text>
+  <text x="1144" y="499.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#334155" text-anchor="end">GND</text>
+  <rect x="1298" y="488.5" width="14" height="14" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1283" y="499.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">13</text>
+  <text x="1318" y="499.5" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#64748b">NC→GND</text>
+
+  <text x="1058" y="546" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#475569">※ 2段重ね実装時は 27C256 の下に 180° 回転配置 (D6/D7入替済)</text>
+
+  
+  <rect x="1042" y="582" width="378" height="186" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="1058" y="608" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#0f172a">論理式 (WinCUPL Equations)</text>
+  <rect x="1058" y="620" width="346" height="134" rx="6" fill="#0f172a" />
+  <text x="1070" y="642" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" fill="#94a3b8">/* 8-Bit Positive-Edge D-FF Latch */</text>
+  <text x="1070" y="662" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" fill="#38bdf8">Q0.d = D0 ;   Q1.d = D1 ;</text>
+  <text x="1070" y="680" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" fill="#38bdf8">Q2.d = D2 ;   Q3.d = D3 ;</text>
+  <text x="1070" y="698" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" fill="#38bdf8">Q4.d = D4 ;   Q5.d = D5 ;</text>
+  <text x="1070" y="716" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" fill="#38bdf8">Q6.d = D6 ;   Q7.d = D7 ;</text>
+  <text x="1070" y="738" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" fill="#fb923c">OSC1 = !OSC_IN ;  OSC2 = !OSC1 ;</text>
+
+  
+  <rect x="1042" y="784" width="378" height="210" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="1058" y="810" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#0f172a">凡例 &amp; 実装メモ (Legend &amp; Notes)</text>
+
+  <line x1="1060" y1="832" x2="1090" y2="832" stroke="#2563eb" stroke-width="2" />
+  <text x="1098" y="836" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155">ROMデータ入力 (D0–D7)</text>
+
+  <line x1="1242" y1="832" x2="1272" y2="832" stroke="#059669" stroke-width="2" />
+  <text x="1280" y="836" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155">ラッチ出力 (Q0–Q7)</text>
+
+  <line x1="1060" y1="854" x2="1090" y2="854" stroke="#ea580c" stroke-width="2" />
+  <text x="1098" y="858" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155">内部クロック / 発振信号</text>
+
+  <line x1="1242" y1="854" x2="1272" y2="854" stroke="#d97706" stroke-width="2" stroke-dasharray="6 3" />
+  <text x="1280" y="858" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155">基板上の外部配線</text>
+
+  <line x1="1058" y1="872" x2="1404" y2="872" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="1060" y="894" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155">• 汎用ロジック換算: 74HC574 × 1 + 74HC04 × 2ゲート</text>
+  <text x="1060" y="914" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155">• LED接続 (Q0–Q4): 各出力に 1kΩ 電流制限抵抗を直列</text>
+  <text x="1060" y="934" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155">• 未使用ピン (Pin 11, 13): 誤動作防止のため GND直結</text>
+  <text x="1060" y="954" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155">• 電源 (Pin 24): +5V に 0.1µF パスコンを近接配置</text>
+  <text x="1060" y="974" font-family="Meiryo, Yu Gothic UI, Hiragino Sans, Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#334155">• 発振周波数: VR (2k–5kΩ) で約 10–15Hz に調整</text>
+</svg>
