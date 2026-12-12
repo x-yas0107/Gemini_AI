@@ -1,0 +1,76 @@
+Name     GAL22V10 ;
+PartNo   00 ;
+Date     2026/12/12 ;
+Revision 0.01 ;
+Designer yas ;
+Company  EPROM-Only Project ;
+Assembly 4-in-1 Mini Game Machine ;
+Location U2 ;
+Device   g22v10 ;
+
+/*
+================================================================================
+Project: 2-Chip EPROM-Only 4-in-1 Mini Game Machine (27C256 + GAL22V10D)
+File:    gal22v10_latch_osc_v0.01.pld
+Version: 0.01
+Author:  yas / EPROM-Only Project
+Target:  Lattice GAL22V10D-25LP (24-Pin Slim DIP, Device: g22v10)
+Change History:
+  - v0.01: Initial release for stacked 2-chip configuration (GAL22V10D rotated
+           180 degrees underneath 27C256). Implements an 8-bit positive-edge
+           D flip-flop state latch (Q0-Q7) plus a 2-stage inverting gate pair
+           (OSC1, OSC2) for the built-in RC clock oscillator (10-15Hz).
+           Pin mapping matches schematic_27c256_gal22v10_sidebyside_jp_v0.01.svg
+           and schematic_27c256_gal22v10_stacked_jp_v0.02.svg.
+================================================================================
+Hardware Notes:
+  - Pin 11, Pin 13 : Unused inputs (tie to GND on board)
+  - Pin 12         : GND
+  - Pin 24         : VCC (+5V, with 0.1uF decoupling capacitor)
+  - Pin 23 -> Pin 1: Connect OSC2 directly to CLK input
+  - External RC    : Pin 22 (OSC1) --[470R + VR 2k-5k]-- Node X
+                     Pin 23 (OSC2) --[C 22-47uF NP]----- Node X
+                     Pin  2 (OSC_IN) --[Rs 1k]---------- Node X
+  - LED Outputs    : Use 1k ohm current-limiting resistors on Q0-Q4
+================================================================================
+*/
+
+/* *************** INPUT PINS ******************** */
+PIN 1  = CLK ;       /* Clock input (wired externally from Pin 23 OSC2) */
+PIN 2  = OSC_IN ;    /* RC oscillator input (via Rs 1k ohm)             */
+PIN 3  = D6 ;        /* From 27C256 Pin 18 (DQ6) - direct bridge        */
+PIN 4  = D7 ;        /* From 27C256 Pin 19 (DQ7) - direct bridge        */
+PIN 5  = D5 ;        /* From 27C256 Pin 17 (DQ5)                        */
+PIN 6  = D4 ;        /* From 27C256 Pin 16 (DQ4)                        */
+PIN 7  = D3 ;        /* From 27C256 Pin 15 (DQ3)                        */
+PIN 8  = D2 ;        /* From 27C256 Pin 13 (DQ2)                        */
+PIN 9  = D1 ;        /* From 27C256 Pin 12 (DQ1)                        */
+PIN 10 = D0 ;        /* From 27C256 Pin 11 (DQ0)                        */
+
+/* *************** OUTPUT PINS ******************* */
+PIN 14 = Q7 ;        /* To 27C256 Pin 3  (A7) - direct bridge           */
+PIN 15 = Q6 ;        /* To 27C256 Pin 4  (A6) - direct bridge           */
+PIN 16 = Q5 ;        /* To 27C256 Pin 5  (A5) - direct bridge           */
+PIN 17 = Q4 ;        /* To 27C256 Pin 6  (A4) + LED4 - direct bridge    */
+PIN 18 = Q3 ;        /* To 27C256 Pin 7  (A3) + LED3 - direct bridge    */
+PIN 19 = Q2 ;        /* To 27C256 Pin 8  (A2) + LED2 - direct bridge    */
+PIN 20 = Q1 ;        /* To 27C256 Pin 9  (A1) + LED1 - direct bridge    */
+PIN 21 = Q0 ;        /* To 27C256 Pin 10 (A0) + LED0 - direct bridge    */
+PIN 22 = OSC1 ;      /* RC oscillator inverter stage 1 output           */
+PIN 23 = OSC2 ;      /* RC oscillator inverter stage 2 / CLK output     */
+
+/* *************** LOGIC EQUATIONS *************** */
+
+/* 8-Bit Positive-Edge D Flip-Flop State Latch (Clocked by Pin 1 CLK) */
+Q0.d = D0 ;
+Q1.d = D1 ;
+Q2.d = D2 ;
+Q3.d = D3 ;
+Q4.d = D4 ;
+Q5.d = D5 ;
+Q6.d = D6 ;
+Q7.d = D7 ;
+
+/* Built-In 2-Gate RC Oscillator (Combinational Inverters) */
+OSC1 = !OSC_IN ;
+OSC2 = !OSC1 ;

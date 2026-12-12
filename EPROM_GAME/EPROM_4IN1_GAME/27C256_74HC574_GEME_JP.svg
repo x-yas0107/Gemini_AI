@@ -1,0 +1,595 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 920" width="1280" height="920" font-family="&#39;Meiryo&#39;, &#39;Yu Gothic&#39;, &#39;Hiragino Sans&#39;, Consolas, &#39;Courier New&#39;, monospace">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+      .header-bg { fill: #0f172a; }
+      .title { fill: #ffffff; font-size: 20px; font-weight: bold; }
+      .subtitle { fill: #94a3b8; font-size: 13px; }
+      .ic-body { fill: #f8fafc; stroke: #0f172a; stroke-width: 2.5; }
+      .ic-window { fill: #e2e8f0; stroke: #64748b; stroke-width: 1.5; }
+      .ic-die { fill: #94a3b8; stroke: #475569; stroke-width: 1; }
+      .ic-title { fill: #0f172a; font-size: 16px; font-weight: bold; text-anchor: middle; }
+      .ic-sub { fill: #475569; font-size: 12px; text-anchor: middle; }
+      .pin-num { fill: #64748b; font-size: 11px; font-weight: bold; }
+      .pin-name { fill: #0f172a; font-size: 12px; font-weight: bold; }
+      .wire { fill: none; stroke: #1e293b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-vcc { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-gnd { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-bus { fill: none; stroke: #0f172a; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-led { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-clk { fill: none; stroke: #7c3aed; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .net-label { fill: #0f172a; font-size: 11px; font-weight: bold; }
+      .net-vcc { fill: #dc2626; font-size: 12px; font-weight: bold; }
+      .net-gnd { fill: #2563eb; font-size: 12px; font-weight: bold; }
+      .net-led { fill: #b45309; font-size: 11px; font-weight: bold; }
+      .net-clk { fill: #6d28d9; font-size: 11px; font-weight: bold; }
+      .comp-box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.6; }
+      .clk-box { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.8; }
+      .led-tri { fill: #fef08a; stroke: #b45309; stroke-width: 1.6; }
+      .junc { fill: #0f172a; }
+      .junc-vcc { fill: #dc2626; }
+      .junc-gnd { fill: #2563eb; }
+      .junc-led { fill: #d97706; }
+      .panel { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+      .panel-title { fill: #0f172a; font-size: 13px; font-weight: bold; }
+      .panel-text { fill: #334155; font-size: 12px; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1280" height="920" class="bg" />
+  <rect x="12" y="12" width="1256" height="896" class="frame" />
+
+  
+  <rect x="12" y="12" width="1256" height="62" class="header-bg" />
+  <text x="30" y="39" class="title">2チップ EPROMオンリー 4-in-1 ミニゲーム機 配線図 (27C256 + 74HC574)</text>
+  <text x="30" y="60" class="subtitle">Rev 0.02 | U1: 27C256 (28ピンDIP, 32KB UV-EPROM) + U2: 74HC574 / 74HCT574 (20ピンDIP, 8bit D-FF) | 電源: +5V | CLK: 10-15Hz</text>
+  <text x="1248" y="48" class="subtitle" text-anchor="end">v0.02 (JP)</text>
+
+  
+  
+  
+  <rect x="330" y="135" width="220" height="500" rx="6" class="ic-body" />
+  <path d="M 425 135 A 15 15 0 0 0 455 135" fill="none" stroke="#0f172a" stroke-width="2.5" />
+  
+  <rect x="405" y="255" width="70" height="44" rx="14" class="ic-window" />
+  <rect x="424" y="268" width="32" height="18" rx="2" class="ic-die" />
+  <text x="440" y="340" class="ic-title">U1: 27C256</text>
+  <text x="440" y="360" class="ic-sub">32K x 8 UV-EPROM</text>
+  <text x="440" y="378" class="ic-sub">28ピン DIP (窓付き)</text>
+  <text x="440" y="400" class="ic-sub">マイコン不使用</text>
+
+  
+  
+  <line x1="295" y1="170" x2="330" y2="170" class="wire-vcc" />
+  <line x1="295" y1="135" x2="295" y2="170" class="wire-vcc" />
+  <line x1="280" y1="135" x2="310" y2="135" class="wire-vcc" />
+  <text x="295" y="128" class="net-vcc" text-anchor="middle">+5V</text>
+  <text x="324" y="165" class="pin-num" text-anchor="end">1</text>
+  <text x="338" y="174" class="pin-name">VPP</text>
+
+  
+  <line x1="295" y1="203" x2="330" y2="203" class="wire-gnd" />
+  <line x1="295" y1="203" x2="295" y2="215" class="wire-gnd" />
+  <line x1="285" y1="215" x2="305" y2="215" class="wire-gnd" />
+  <line x1="289" y1="220" x2="301" y2="220" class="wire-gnd" />
+  <text x="280" y="218" class="net-gnd" text-anchor="end">GND</text>
+  <text x="324" y="198" class="pin-num" text-anchor="end">2</text>
+  <text x="338" y="207" class="pin-name">A12</text>
+
+  
+  <line x1="230" y1="236" x2="330" y2="236" class="wire" />
+  <text x="324" y="231" class="pin-num" text-anchor="end">3</text>
+  <text x="338" y="240" class="pin-name">A7</text>
+  <text x="268" y="231" class="net-label">Q7</text>
+
+  
+  <line x1="230" y1="269" x2="330" y2="269" class="wire" />
+  <text x="324" y="264" class="pin-num" text-anchor="end">4</text>
+  <text x="338" y="273" class="pin-name">A6</text>
+  <text x="268" y="264" class="net-label">Q6</text>
+
+  
+  <line x1="230" y1="302" x2="330" y2="302" class="wire" />
+  <text x="324" y="297" class="pin-num" text-anchor="end">5</text>
+  <text x="338" y="306" class="pin-name">A5</text>
+  <text x="268" y="297" class="net-label">Q5</text>
+
+  
+  <line x1="230" y1="335" x2="330" y2="335" class="wire" />
+  <text x="324" y="330" class="pin-num" text-anchor="end">6</text>
+  <text x="338" y="339" class="pin-name">A4</text>
+  <text x="268" y="330" class="net-label">Q4</text>
+
+  
+  <line x1="230" y1="368" x2="330" y2="368" class="wire" />
+  <text x="324" y="363" class="pin-num" text-anchor="end">7</text>
+  <text x="338" y="372" class="pin-name">A3</text>
+  <text x="268" y="363" class="net-label">Q3</text>
+
+  
+  <line x1="230" y1="401" x2="330" y2="401" class="wire" />
+  <text x="324" y="396" class="pin-num" text-anchor="end">8</text>
+  <text x="338" y="405" class="pin-name">A2</text>
+  <text x="268" y="396" class="net-label">Q2</text>
+
+  
+  <line x1="230" y1="434" x2="330" y2="434" class="wire" />
+  <text x="324" y="429" class="pin-num" text-anchor="end">9</text>
+  <text x="338" y="438" class="pin-name">A1</text>
+  <text x="268" y="429" class="net-label">Q1</text>
+
+  
+  <line x1="230" y1="467" x2="330" y2="467" class="wire" />
+  <text x="324" y="462" class="pin-num" text-anchor="end">10</text>
+  <text x="338" y="471" class="pin-name">A0</text>
+  <text x="268" y="462" class="net-label">Q0</text>
+
+  
+  <line x1="250" y1="500" x2="330" y2="500" class="wire" />
+  <text x="324" y="495" class="pin-num" text-anchor="end">11</text>
+  <text x="338" y="504" class="pin-name">DQ0</text>
+  <text x="285" y="495" class="net-label" text-anchor="middle">DQ0</text>
+
+  
+  <line x1="250" y1="533" x2="330" y2="533" class="wire" />
+  <text x="324" y="528" class="pin-num" text-anchor="end">12</text>
+  <text x="338" y="537" class="pin-name">DQ1</text>
+  <text x="285" y="528" class="net-label" text-anchor="middle">DQ1</text>
+
+  
+  <line x1="250" y1="566" x2="330" y2="566" class="wire" />
+  <text x="324" y="561" class="pin-num" text-anchor="end">13</text>
+  <text x="338" y="570" class="pin-name">DQ2</text>
+  <text x="285" y="561" class="net-label" text-anchor="middle">DQ2</text>
+
+  
+  <line x1="295" y1="599" x2="330" y2="599" class="wire-gnd" />
+  <line x1="295" y1="599" x2="295" y2="621" class="wire-gnd" />
+  <line x1="283" y1="621" x2="307" y2="621" class="wire-gnd" />
+  <line x1="287" y1="626" x2="303" y2="626" class="wire-gnd" />
+  <line x1="291" y1="631" x2="299" y2="631" class="wire-gnd" />
+  <text x="324" y="594" class="pin-num" text-anchor="end">14</text>
+  <text x="338" y="603" class="pin-name">GND</text>
+  <text x="278" y="626" class="net-gnd" text-anchor="end">GND</text>
+
+  
+  
+  
+  
+  <line x1="550" y1="170" x2="605" y2="170" class="wire-vcc" />
+  <line x1="605" y1="135" x2="605" y2="170" class="wire-vcc" />
+  <line x1="590" y1="135" x2="620" y2="135" class="wire-vcc" />
+  <circle cx="605" cy="170" r="3" class="junc-vcc" />
+  <text x="556" y="165" class="pin-num">28</text>
+  <text x="542" y="174" class="pin-name" text-anchor="end">VCC</text>
+  <text x="605" y="128" class="net-vcc" text-anchor="middle">+5V</text>
+  
+  <line x1="605" y1="170" x2="635" y2="170" class="wire-vcc" />
+  <line x1="635" y1="162" x2="635" y2="178" class="wire" />
+  <line x1="641" y1="162" x2="641" y2="178" class="wire" />
+  <line x1="641" y1="170" x2="660" y2="170" class="wire-gnd" />
+  <line x1="660" y1="170" x2="660" y2="185" class="wire-gnd" />
+  <line x1="650" y1="185" x2="670" y2="185" class="wire-gnd" />
+  <line x1="654" y1="190" x2="666" y2="190" class="wire-gnd" />
+  <text x="638" y="156" class="pin-num" text-anchor="middle">0.1uF</text>
+
+  
+  <line x1="550" y1="203" x2="590" y2="203" class="wire-gnd" />
+  <text x="556" y="198" class="pin-num">27</text>
+  <text x="542" y="207" class="pin-name" text-anchor="end">A14</text>
+
+  
+  <line x1="550" y1="236" x2="590" y2="236" class="wire-gnd" />
+  <text x="556" y="231" class="pin-num">26</text>
+  <text x="542" y="240" class="pin-name" text-anchor="end">A13</text>
+
+  
+  <line x1="590" y1="203" x2="590" y2="250" class="wire-gnd" />
+  <circle cx="590" cy="203" r="3" class="junc-gnd" />
+  <circle cx="590" cy="236" r="3" class="junc-gnd" />
+  <line x1="580" y1="250" x2="600" y2="250" class="wire-gnd" />
+  <line x1="584" y1="255" x2="596" y2="255" class="wire-gnd" />
+  <text x="605" y="254" class="net-gnd">GND</text>
+
+  
+  <line x1="550" y1="269" x2="625" y2="269" class="wire" />
+  <text x="556" y="264" class="pin-num">25</text>
+  <text x="542" y="273" class="pin-name" text-anchor="end">A8</text>
+  <text x="630" y="273" class="net-label">BTN1</text>
+
+  
+  <line x1="550" y1="302" x2="625" y2="302" class="wire" />
+  <text x="556" y="297" class="pin-num">24</text>
+  <text x="542" y="306" class="pin-name" text-anchor="end">A9</text>
+  <text x="630" y="306" class="net-label">BTN2</text>
+
+  
+  <line x1="550" y1="335" x2="625" y2="335" class="wire" />
+  <text x="556" y="330" class="pin-num">23</text>
+  <text x="542" y="339" class="pin-name" text-anchor="end">A11</text>
+  <text x="630" y="339" class="net-label">SW2</text>
+
+  
+  <line x1="550" y1="368" x2="590" y2="368" class="wire-gnd" />
+  <line x1="590" y1="368" x2="590" y2="380" class="wire-gnd" />
+  <line x1="580" y1="380" x2="600" y2="380" class="wire-gnd" />
+  <line x1="584" y1="385" x2="596" y2="385" class="wire-gnd" />
+  <text x="556" y="363" class="pin-num">22</text>
+  <text x="542" y="372" class="pin-name" text-anchor="end">/OE</text>
+  <text x="605" y="384" class="net-gnd">GND</text>
+
+  
+  <line x1="550" y1="401" x2="625" y2="401" class="wire" />
+  <text x="556" y="396" class="pin-num">21</text>
+  <text x="542" y="405" class="pin-name" text-anchor="end">A10</text>
+  <text x="630" y="405" class="net-label">SW1</text>
+
+  
+  <line x1="550" y1="434" x2="590" y2="434" class="wire-gnd" />
+  <line x1="590" y1="434" x2="590" y2="446" class="wire-gnd" />
+  <line x1="580" y1="446" x2="600" y2="446" class="wire-gnd" />
+  <line x1="584" y1="451" x2="596" y2="451" class="wire-gnd" />
+  <text x="556" y="429" class="pin-num">20</text>
+  <text x="542" y="438" class="pin-name" text-anchor="end">/CE</text>
+  <text x="605" y="450" class="net-gnd">GND</text>
+
+  
+  <line x1="550" y1="467" x2="735" y2="467" class="wire" />
+  <text x="556" y="462" class="pin-num">19</text>
+  <text x="542" y="471" class="pin-name" text-anchor="end">DQ7</text>
+  <text x="640" y="462" class="net-label" text-anchor="middle">DQ7</text>
+
+  
+  <line x1="550" y1="500" x2="735" y2="500" class="wire" />
+  <text x="556" y="495" class="pin-num">18</text>
+  <text x="542" y="504" class="pin-name" text-anchor="end">DQ6</text>
+  <text x="640" y="495" class="net-label" text-anchor="middle">DQ6</text>
+
+  
+  <line x1="550" y1="533" x2="735" y2="533" class="wire" />
+  <text x="556" y="528" class="pin-num">17</text>
+  <text x="542" y="537" class="pin-name" text-anchor="end">DQ5</text>
+  <text x="640" y="528" class="net-label" text-anchor="middle">DQ5</text>
+
+  
+  <line x1="550" y1="566" x2="735" y2="566" class="wire" />
+  <text x="556" y="561" class="pin-num">16</text>
+  <text x="542" y="570" class="pin-name" text-anchor="end">DQ4</text>
+  <text x="640" y="561" class="net-label" text-anchor="middle">DQ4</text>
+
+  
+  <line x1="550" y1="599" x2="735" y2="599" class="wire" />
+  <text x="556" y="594" class="pin-num">15</text>
+  <text x="542" y="603" class="pin-name" text-anchor="end">DQ3</text>
+  <text x="640" y="594" class="net-label" text-anchor="middle">DQ3</text>
+
+  
+  
+  
+  <path d="M 250 500 L 250 682 L 735 682 L 735 288" class="wire-bus" />
+  <text x="490" y="674" class="net-label" text-anchor="middle">8ビット データバス (DQ0-DQ7 -&gt; D0-D7)</text>
+
+  
+  
+  
+  <rect x="850" y="215" width="210" height="370" rx="6" class="ic-body" />
+  <path d="M 940 215 A 15 15 0 0 0 970 215" fill="none" stroke="#0f172a" stroke-width="2.5" />
+  <text x="955" y="382" class="ic-title">U2: 74HC574</text>
+  <text x="955" y="402" class="ic-sub">(または 74HCT574)</text>
+  <text x="955" y="422" class="ic-sub">8ビット D-FF ラッチ</text>
+  <text x="955" y="440" class="ic-sub">20ピン DIP</text>
+
+  
+  
+  <line x1="815" y1="255" x2="850" y2="255" class="wire-gnd" />
+  <line x1="815" y1="255" x2="815" y2="268" class="wire-gnd" />
+  <line x1="805" y1="268" x2="825" y2="268" class="wire-gnd" />
+  <line x1="809" y1="273" x2="821" y2="273" class="wire-gnd" />
+  <text x="800" y="272" class="net-gnd" text-anchor="end">GND</text>
+  <text x="844" y="250" class="pin-num" text-anchor="end">1</text>
+  <text x="860" y="259" class="pin-name">/OE</text>
+
+  
+  <line x1="735" y1="288" x2="850" y2="288" class="wire" />
+  <text x="844" y="283" class="pin-num" text-anchor="end">2</text>
+  <text x="860" y="292" class="pin-name">D0</text>
+  <text x="780" y="283" class="net-label">DQ0</text>
+
+  <line x1="735" y1="321" x2="850" y2="321" class="wire" />
+  <text x="844" y="316" class="pin-num" text-anchor="end">3</text>
+  <text x="860" y="325" class="pin-name">D1</text>
+  <text x="780" y="316" class="net-label">DQ1</text>
+
+  <line x1="735" y1="354" x2="850" y2="354" class="wire" />
+  <text x="844" y="349" class="pin-num" text-anchor="end">4</text>
+  <text x="860" y="358" class="pin-name">D2</text>
+  <text x="780" y="349" class="net-label">DQ2</text>
+
+  <line x1="735" y1="387" x2="850" y2="387" class="wire" />
+  <text x="844" y="382" class="pin-num" text-anchor="end">5</text>
+  <text x="860" y="391" class="pin-name">D3</text>
+  <text x="780" y="382" class="net-label">DQ3</text>
+
+  <line x1="735" y1="420" x2="850" y2="420" class="wire" />
+  <text x="844" y="415" class="pin-num" text-anchor="end">6</text>
+  <text x="860" y="424" class="pin-name">D4</text>
+  <text x="780" y="415" class="net-label">DQ4</text>
+
+  <line x1="735" y1="453" x2="850" y2="453" class="wire" />
+  <text x="844" y="448" class="pin-num" text-anchor="end">7</text>
+  <text x="860" y="457" class="pin-name">D5</text>
+  <text x="780" y="448" class="net-label">DQ5</text>
+
+  <line x1="735" y1="486" x2="850" y2="486" class="wire" />
+  <text x="844" y="481" class="pin-num" text-anchor="end">8</text>
+  <text x="860" y="490" class="pin-name">D6</text>
+  <text x="780" y="481" class="net-label">DQ6</text>
+
+  <line x1="735" y1="519" x2="850" y2="519" class="wire" />
+  <text x="844" y="514" class="pin-num" text-anchor="end">9</text>
+  <text x="860" y="523" class="pin-name">D7</text>
+  <text x="780" y="514" class="net-label">DQ7</text>
+
+  
+  <line x1="815" y1="552" x2="850" y2="552" class="wire-gnd" />
+  <line x1="815" y1="552" x2="815" y2="574" class="wire-gnd" />
+  <line x1="805" y1="574" x2="825" y2="574" class="wire-gnd" />
+  <line x1="809" y1="579" x2="821" y2="579" class="wire-gnd" />
+  <text x="844" y="547" class="pin-num" text-anchor="end">10</text>
+  <text x="860" y="556" class="pin-name">GND</text>
+  <text x="800" y="579" class="net-gnd" text-anchor="end">GND</text>
+
+  
+  
+  <line x1="1060" y1="255" x2="1115" y2="255" class="wire-vcc" />
+  <line x1="1115" y1="220" x2="1115" y2="255" class="wire-vcc" />
+  <line x1="1100" y1="220" x2="1130" y2="220" class="wire-vcc" />
+  <circle cx="1115" cy="255" r="3" class="junc-vcc" />
+  <text x="1066" y="250" class="pin-num">20</text>
+  <text x="1050" y="259" class="pin-name" text-anchor="end">VCC</text>
+  <text x="1115" y="213" class="net-vcc" text-anchor="middle">+5V</text>
+  
+  <line x1="1115" y1="255" x2="1145" y2="255" class="wire-vcc" />
+  <line x1="1145" y1="247" x2="1145" y2="263" class="wire" />
+  <line x1="1151" y1="247" x2="1151" y2="263" class="wire" />
+  <line x1="1151" y1="255" x2="1170" y2="255" class="wire-gnd" />
+  <line x1="1170" y1="255" x2="1170" y2="270" class="wire-gnd" />
+  <line x1="1160" y1="270" x2="1180" y2="270" class="wire-gnd" />
+  <line x1="1164" y1="275" x2="1176" y2="275" class="wire-gnd" />
+  <text x="1148" y="241" class="pin-num" text-anchor="middle">0.1uF</text>
+
+  
+  <line x1="1060" y1="288" x2="1135" y2="288" class="wire" />
+  <text x="1066" y="283" class="pin-num">19</text>
+  <text x="1050" y="292" class="pin-name" text-anchor="end">Q0</text>
+  <text x="1095" y="283" class="net-label">Q0</text>
+
+  <line x1="1060" y1="321" x2="1135" y2="321" class="wire" />
+  <text x="1066" y="316" class="pin-num">18</text>
+  <text x="1050" y="325" class="pin-name" text-anchor="end">Q1</text>
+  <text x="1095" y="316" class="net-label">Q1</text>
+
+  <line x1="1060" y1="354" x2="1135" y2="354" class="wire" />
+  <text x="1066" y="349" class="pin-num">17</text>
+  <text x="1050" y="358" class="pin-name" text-anchor="end">Q2</text>
+  <text x="1095" y="349" class="net-label">Q2</text>
+
+  <line x1="1060" y1="387" x2="1135" y2="387" class="wire" />
+  <text x="1066" y="382" class="pin-num">16</text>
+  <text x="1050" y="391" class="pin-name" text-anchor="end">Q3</text>
+  <text x="1095" y="382" class="net-label">Q3</text>
+
+  <line x1="1060" y1="420" x2="1135" y2="420" class="wire" />
+  <text x="1066" y="415" class="pin-num">15</text>
+  <text x="1050" y="424" class="pin-name" text-anchor="end">Q4</text>
+  <text x="1095" y="415" class="net-label">Q4</text>
+
+  <line x1="1060" y1="453" x2="1135" y2="453" class="wire" />
+  <text x="1066" y="448" class="pin-num">14</text>
+  <text x="1050" y="457" class="pin-name" text-anchor="end">Q5</text>
+  <text x="1095" y="448" class="net-label">Q5</text>
+
+  <line x1="1060" y1="486" x2="1135" y2="486" class="wire" />
+  <text x="1066" y="481" class="pin-num">13</text>
+  <text x="1050" y="490" class="pin-name" text-anchor="end">Q6</text>
+  <text x="1095" y="481" class="net-label">Q6</text>
+
+  <line x1="1060" y1="519" x2="1135" y2="519" class="wire" />
+  <text x="1066" y="514" class="pin-num">12</text>
+  <text x="1050" y="523" class="pin-name" text-anchor="end">Q7</text>
+  <text x="1095" y="514" class="net-label">Q7</text>
+
+  
+  <line x1="1060" y1="552" x2="1095" y2="552" class="wire-clk" />
+  <line x1="1095" y1="552" x2="1095" y2="612" class="wire-clk" />
+  <polygon points="1060,547 1052,552 1060,557" fill="none" stroke="#0f172a" stroke-width="1.5" />
+  <text x="1066" y="547" class="pin-num">11</text>
+  <text x="1048" y="556" class="pin-name" text-anchor="end">CLK</text>
+  <rect x="1028" y="612" width="96" height="32" rx="4" class="clk-box" />
+  <text x="1076" y="625" class="net-clk" text-anchor="middle">クロック入力</text>
+  <text x="1076" y="639" class="pin-num" text-anchor="middle">10-15Hz</text>
+
+  
+  
+  
+  <path d="M 1135 288 L 1135 735 L 230 735 L 230 236" class="wire-bus" />
+  <text x="680" y="726" class="net-label" text-anchor="middle">8ビット 状態フィードバックバス (Q0-Q4: LED + A0-A4 / Q5-Q7: 内部状態 A5-A7)</text>
+
+  
+  
+  
+  
+  <line x1="42" y1="335" x2="42" y2="500" class="wire-gnd" />
+  <line x1="30" y1="500" x2="54" y2="500" class="wire-gnd" />
+  <line x1="34" y1="505" x2="50" y2="505" class="wire-gnd" />
+  <line x1="38" y1="510" x2="46" y2="510" class="wire-gnd" />
+  <text x="42" y="524" class="net-gnd" text-anchor="middle">GND</text>
+
+  
+  <circle cx="230" cy="335" r="3.5" class="junc-led" />
+  <line x1="165" y1="335" x2="230" y2="335" class="wire-led" />
+  <rect x="115" y="328" width="50" height="14" class="comp-box" />
+  <text x="140" y="324" class="pin-num" text-anchor="middle">470Ω</text>
+  <line x1="92" y1="335" x2="115" y2="335" class="wire-led" />
+  <polygon points="92,327 76,335 92,343" class="led-tri" />
+  <line x1="76" y1="327" x2="76" y2="343" class="wire-led" />
+  <line x1="42" y1="335" x2="76" y2="335" class="wire-gnd" />
+  <text x="84" y="322" class="net-led" text-anchor="middle">LED4</text>
+
+  
+  <circle cx="230" cy="368" r="3.5" class="junc-led" />
+  <line x1="165" y1="368" x2="230" y2="368" class="wire-led" />
+  <rect x="115" y="361" width="50" height="14" class="comp-box" />
+  <text x="140" y="357" class="pin-num" text-anchor="middle">470Ω</text>
+  <line x1="92" y1="368" x2="115" y2="368" class="wire-led" />
+  <polygon points="92,360 76,368 92,376" class="led-tri" />
+  <line x1="76" y1="360" x2="76" y2="376" class="wire-led" />
+  <line x1="42" y1="368" x2="76" y2="368" class="wire-gnd" />
+  <text x="84" y="355" class="net-led" text-anchor="middle">LED3</text>
+
+  
+  <circle cx="230" cy="401" r="3.5" class="junc-led" />
+  <line x1="165" y1="401" x2="230" y2="401" class="wire-led" />
+  <rect x="115" y="394" width="50" height="14" class="comp-box" />
+  <text x="140" y="390" class="pin-num" text-anchor="middle">470Ω</text>
+  <line x1="92" y1="401" x2="115" y2="401" class="wire-led" />
+  <polygon points="92,393 76,401 92,409" class="led-tri" />
+  <line x1="76" y1="393" x2="76" y2="409" class="wire-led" />
+  <line x1="42" y1="401" x2="76" y2="401" class="wire-gnd" />
+  <text x="84" y="388" class="net-led" text-anchor="middle">LED2</text>
+
+  
+  <circle cx="230" cy="434" r="3.5" class="junc-led" />
+  <line x1="165" y1="434" x2="230" y2="434" class="wire-led" />
+  <rect x="115" y="427" width="50" height="14" class="comp-box" />
+  <text x="140" y="423" class="pin-num" text-anchor="middle">470Ω</text>
+  <line x1="92" y1="434" x2="115" y2="434" class="wire-led" />
+  <polygon points="92,426 76,434 92,442" class="led-tri" />
+  <line x1="76" y1="426" x2="76" y2="442" class="wire-led" />
+  <line x1="42" y1="434" x2="76" y2="434" class="wire-gnd" />
+  <text x="84" y="421" class="net-led" text-anchor="middle">LED1</text>
+
+  
+  <circle cx="230" cy="467" r="3.5" class="junc-led" />
+  <line x1="165" y1="467" x2="230" y2="467" class="wire-led" />
+  <rect x="115" y="460" width="50" height="14" class="comp-box" />
+  <text x="140" y="456" class="pin-num" text-anchor="middle">470Ω</text>
+  <line x1="92" y1="467" x2="115" y2="467" class="wire-led" />
+  <polygon points="92,459 76,467 92,475" class="led-tri" />
+  <line x1="76" y1="459" x2="76" y2="475" class="wire-led" />
+  <line x1="42" y1="467" x2="76" y2="467" class="wire-gnd" />
+  <text x="84" y="454" class="net-led" text-anchor="middle">LED0</text>
+
+  
+  
+  
+  <rect x="740" y="92" width="505" height="108" rx="6" class="panel" />
+  <text x="755" y="112" class="panel-title">プレイヤーボタン ＆ ゲーム切替スイッチ (押すとGNDに落ちる負論理)</text>
+
+  
+  <text x="795" y="130" class="net-vcc" text-anchor="middle">+5V</text>
+  <line x1="795" y1="134" x2="795" y2="142" class="wire-vcc" />
+  <rect x="788" y="142" width="14" height="24" class="comp-box" />
+  <text x="806" y="158" class="pin-num">10k</text>
+  <line x1="795" y1="166" x2="795" y2="188" class="wire" />
+  <circle cx="795" cy="176" r="3" class="junc" />
+  <text x="788" y="180" class="net-label" text-anchor="end">A8</text>
+  <line x1="795" y1="176" x2="825" y2="176" class="wire" />
+  <circle cx="825" cy="176" r="2.5" class="junc" />
+  <line x1="825" y1="170" x2="843" y2="176" class="wire" />
+  <circle cx="843" cy="176" r="2.5" class="junc" />
+  <line x1="843" y1="176" x2="855" y2="176" class="wire-gnd" />
+  <text x="858" y="180" class="net-gnd">GND</text>
+  <text x="815" y="194" class="net-label" text-anchor="middle">BTN1 (1P)</text>
+
+  
+  <text x="920" y="130" class="net-vcc" text-anchor="middle">+5V</text>
+  <line x1="920" y1="134" x2="920" y2="142" class="wire-vcc" />
+  <rect x="913" y="142" width="14" height="24" class="comp-box" />
+  <text x="931" y="158" class="pin-num">10k</text>
+  <line x1="920" y1="166" x2="920" y2="188" class="wire" />
+  <circle cx="920" cy="176" r="3" class="junc" />
+  <text x="913" y="180" class="net-label" text-anchor="end">A9</text>
+  <line x1="920" y1="176" x2="950" y2="176" class="wire" />
+  <circle cx="950" cy="176" r="2.5" class="junc" />
+  <line x1="950" y1="170" x2="968" y2="176" class="wire" />
+  <circle cx="968" cy="176" r="2.5" class="junc" />
+  <line x1="968" y1="176" x2="980" y2="176" class="wire-gnd" />
+  <text x="983" y="180" class="net-gnd">GND</text>
+  <text x="940" y="194" class="net-label" text-anchor="middle">BTN2 (2P)</text>
+
+  
+  <text x="1045" y="130" class="net-vcc" text-anchor="middle">+5V</text>
+  <line x1="1045" y1="134" x2="1045" y2="142" class="wire-vcc" />
+  <rect x="1038" y="142" width="14" height="24" class="comp-box" />
+  <text x="1056" y="158" class="pin-num">10k</text>
+  <line x1="1045" y1="166" x2="1045" y2="188" class="wire" />
+  <circle cx="1045" cy="176" r="3" class="junc" />
+  <text x="1038" y="180" class="net-label" text-anchor="end">A10</text>
+  <line x1="1045" y1="176" x2="1075" y2="176" class="wire" />
+  <circle cx="1075" cy="176" r="2.5" class="junc" />
+  <line x1="1075" y1="170" x2="1093" y2="176" class="wire" />
+  <circle cx="1093" cy="176" r="2.5" class="junc" />
+  <line x1="1093" y1="176" x2="1105" y2="176" class="wire-gnd" />
+  <text x="1108" y="180" class="net-gnd">GND</text>
+  <text x="1065" y="194" class="net-label" text-anchor="middle">SW1</text>
+
+  
+  <text x="1165" y="130" class="net-vcc" text-anchor="middle">+5V</text>
+  <line x1="1165" y1="134" x2="1165" y2="142" class="wire-vcc" />
+  <rect x="1158" y="142" width="14" height="24" class="comp-box" />
+  <text x="1176" y="158" class="pin-num">10k</text>
+  <line x1="1165" y1="166" x2="1165" y2="188" class="wire" />
+  <circle cx="1165" cy="176" r="3" class="junc" />
+  <text x="1158" y="180" class="net-label" text-anchor="end">A11</text>
+  <line x1="1165" y1="176" x2="1195" y2="176" class="wire" />
+  <circle cx="1195" cy="176" r="2.5" class="junc" />
+  <line x1="1195" y1="170" x2="1213" y2="176" class="wire" />
+  <circle cx="1213" cy="176" r="2.5" class="junc" />
+  <line x1="1213" y1="176" x2="1225" y2="176" class="wire-gnd" />
+  <text x="1228" y="180" class="net-gnd">GND</text>
+  <text x="1185" y="194" class="net-label" text-anchor="middle">SW2</text>
+
+  
+  
+  
+  <rect x="30" y="762" width="600" height="130" rx="6" class="panel" />
+  <text x="45" y="784" class="panel-title">4-in-1 ゲームモード切替表 (SW2 = A11, SW1 = A10 / ON=GND)</text>
+  <line x1="45" y1="792" x2="615" y2="792" stroke="#cbd5e1" stroke-width="1" />
+  
+  <text x="45" y="810" class="panel-text" font-weight="bold">SW2</text>
+  <text x="92" y="810" class="panel-text" font-weight="bold">SW1</text>
+  <text x="142" y="810" class="panel-text" font-weight="bold">ゲームモード</text>
+  <text x="348" y="810" class="panel-text" font-weight="bold">操作方法</text>
+  
+  <text x="45" y="830" class="panel-text">OFF</text>
+  <text x="92" y="830" class="panel-text">OFF</text>
+  <text x="142" y="830" class="panel-text">1. タイミングストップ</text>
+  <text x="348" y="830" class="panel-text">中央(LED2)に合わせてBTN1を押す</text>
+  
+  <text x="45" y="849" class="panel-text">OFF</text>
+  <text x="92" y="849" class="panel-text">ON</text>
+  <text x="142" y="849" class="panel-text">2. 1次元ピンポン (2P)</text>
+  <text x="348" y="849" class="panel-text">両端でBTN1(LED0)/BTN2(LED4)</text>
+  
+  <text x="45" y="868" class="panel-text">ON</text>
+  <text x="92" y="868" class="panel-text">OFF</text>
+  <text x="142" y="868" class="panel-text">3. 減速ルーレット</text>
+  <text x="348" y="868" class="panel-text">BTN1長押しで回転、離すと減速停止</text>
+  
+  <text x="45" y="887" class="panel-text">ON</text>
+  <text x="92" y="887" class="panel-text">ON</text>
+  <text x="142" y="887" class="panel-text">4. ナイトライダーLEDデモ</text>
+  <text x="348" y="887" class="panel-text">自動往復 (ボタン操作不要)</text>
+
+  <rect x="650" y="762" width="600" height="130" rx="6" class="panel" />
+  <text x="665" y="784" class="panel-title">27C256 + 74HC574 本番製作メモ</text>
+  <line x1="665" y1="792" x2="1235" y2="792" stroke="#cbd5e1" stroke-width="1" />
+  <text x="665" y="810" class="panel-text">1. 32KBデータ (eprom_4in1_game_v0.01.bin) を27C256先頭(0x0000)へ書込み。</text>
+  <text x="665" y="829" class="panel-text">2. U1の1番(VPP)・28番(VCC)は+5V。未使用のA12〜A14・/CE・/OEはGNDへ。</text>
+  <text x="665" y="848" class="panel-text">3. 74HC574は1番(/OE)=GND、11番(CLK)=クロック入力 (GAL16V8とは逆配置)。</text>
+  <text x="665" y="867" class="panel-text">4. LED0〜LED4の制限抵抗は470Ω推奨 (テスト用の1kΩでも安全に動作)。</text>
+  <text x="665" y="886" class="panel-text">5. 74HC574 または 74HCT574 を使用 (74HC573は方式が異なるため使用不可)。</text>
+</svg>

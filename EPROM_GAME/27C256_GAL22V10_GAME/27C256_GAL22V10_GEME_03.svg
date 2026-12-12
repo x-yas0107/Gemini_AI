@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1000" width="1320" height="1000" font-family="&#39;Meiryo&#39;, &#39;Yu Gothic&#39;, &#39;Hiragino Sans&#39;, Consolas, &#39;Courier New&#39;, monospace">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+      .header-bg { fill: #0f172a; }
+      .title { fill: #ffffff; font-size: 19px; font-weight: bold; }
+      .subtitle { fill: #94a3b8; font-size: 12.5px; }
+      .board-bg { fill: #f7f4e8; stroke: #a1887f; stroke-width: 1.8; }
+      .pad-rom { fill: #fffbeb; stroke: #b45309; stroke-width: 1.8; }
+      .pad-gal { fill: #ede9fe; stroke: #6d28d9; stroke-width: 1.8; }
+      .grid-lbl { fill: #78716c; font-size: 10.5px; font-weight: bold; text-anchor: middle; }
+      .role-rom { fill: #92400e; font-size: 10px; font-weight: bold; text-anchor: middle; }
+      .role-gal { fill: #5b21b6; font-size: 10px; font-weight: bold; text-anchor: middle; }
+      .gal-body { fill: #ddd6fe; fill-opacity: 0.72; stroke: #5b21b6; stroke-width: 2.2; }
+      .rom-body { fill: #fef3c7; fill-opacity: 0.24; stroke: #0f172a; stroke-width: 2.2; stroke-dasharray: 8,4; }
+      .rom-window { fill: #e2e8f0; fill-opacity: 0.6; stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 4,2; }
+      .ic-title { fill: #0f172a; font-size: 12px; font-weight: bold; text-anchor: middle; }
+      .gal-title { fill: #4c1d95; font-size: 11px; font-weight: bold; text-anchor: middle; }
+      .ic-sub { fill: #475569; font-size: 10.5px; text-anchor: middle; }
+      .ic-warn { fill: #b91c1c; font-size: 10.5px; font-weight: bold; text-anchor: middle; }
+      .pin-num-rom { fill: #92400e; font-size: 10.5px; font-weight: bold; }
+      .pin-num-gal { fill: #5b21b6; font-size: 10.5px; font-weight: bold; }
+      .wire-direct { fill: none; stroke: #059669; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-vcc { fill: none; stroke: #dc2626; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-gnd { fill: none; stroke: #2563eb; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-led { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-clk { fill: none; stroke: #7c3aed; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-sig { fill: none; stroke: #334155; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .net-vcc { fill: #dc2626; font-size: 10.5px; font-weight: bold; }
+      .net-gnd { fill: #2563eb; font-size: 10.5px; font-weight: bold; }
+      .net-led { fill: #b45309; font-size: 10.5px; font-weight: bold; }
+      .net-clk { fill: #6d28d9; font-size: 10.5px; font-weight: bold; }
+      .net-dir { fill: #047857; font-size: 10.5px; font-weight: bold; }
+      .net-lbl { fill: #1e293b; font-size: 10.5px; font-weight: bold; }
+      .comp-box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.5; }
+      .osc-box { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.5; stroke-dasharray: 5,3; }
+      .panel { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+      .panel-title { fill: #0f172a; font-size: 13px; font-weight: bold; }
+      .panel-text { fill: #334155; font-size: 11.6px; }
+      .junc-gnd { fill: #2563eb; }
+      .junc-vcc { fill: #dc2626; }
+      .junc-clk { fill: #7c3aed; }
+      .pcb-side { fill: #d6c5a3; stroke: #78716c; stroke-width: 1.6; }
+      .ic-side-gal { fill: #5b21b6; stroke: #2e1065; stroke-width: 1.6; }
+      .ic-side-rom { fill: #1e293b; stroke: #0f172a; stroke-width: 1.6; }
+      .sock-side { fill: #64748b; stroke: #334155; stroke-width: 1.4; }
+      .pin-leg { fill: none; stroke: #94a3b8; stroke-width: 2.2; }
+      .dim-line { fill: none; stroke: #0f172a; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1320" height="1000" class="bg" />
+  <rect x="12" y="12" width="1296" height="976" class="frame" />
+
+  
+  <rect x="12" y="12" width="1296" height="62" class="header-bg" />
+  <text x="30" y="39" class="title">2チップ EPROMオンリー 4-in-1 ミニゲーム機 実装配置図【2/2: 2段重ね・ユニバーサル基板】</text>
+  <text x="30" y="60" class="subtitle">Rev 0.02 | 部品面トップビュー透視図 (2.54mmピッチ) | 上層: 27C256 (切り欠き上) / 下層: GAL22V10D-25LP (180度逆向き・速度調整VR付き)</text>
+  <text x="1288" y="48" class="subtitle" text-anchor="end">v0.02 (JP 2/2)</text>
+
+  
+  
+  
+  
+  
+  <rect x="24" y="86" width="756" height="732" rx="8" class="board-bg" />
+  <text x="42" y="106" class="panel-title">ユニバーサル基板 部品面トップビュー (透視図・1マス = 2.54mm)</text>
+  <text x="766" y="106" class="net-dir" text-anchor="end">※緑太線 = 最短直結 (10本)</text>
+
+  
+  <text x="260" y="124" class="role-rom">ROM左</text>
+  <text x="314" y="124" class="role-gal">GAL左</text>
+  <text x="476" y="124" class="role-gal">GAL右</text>
+  <text x="584" y="124" class="role-rom">ROM右</text>
+
+  <text x="40" y="138" class="grid-lbl">行</text>
+  <text x="260" y="138" class="grid-lbl">C0</text>
+  <text x="314" y="138" class="grid-lbl">C1</text>
+  <text x="368" y="138" class="grid-lbl">C2</text>
+  <text x="422" y="138" class="grid-lbl">C3</text>
+  <text x="476" y="138" class="grid-lbl">C4</text>
+  <text x="530" y="138" class="grid-lbl">C5</text>
+  <text x="584" y="138" class="grid-lbl">C6</text>
+  <text x="638" y="138" class="grid-lbl">C7</text>
+
+  
+  <text x="40" y="176" class="grid-lbl">1</text>
+  <text x="40" y="210" class="grid-lbl">2</text>
+  <text x="40" y="244" class="grid-lbl">3</text>
+  <text x="40" y="278" class="grid-lbl">4</text>
+  <text x="40" y="312" class="grid-lbl">5</text>
+  <text x="40" y="346" class="grid-lbl">6</text>
+  <text x="40" y="380" class="grid-lbl">7</text>
+  <text x="40" y="414" class="grid-lbl">8</text>
+  <text x="40" y="448" class="grid-lbl">9</text>
+  <text x="40" y="482" class="grid-lbl">10</text>
+  <text x="40" y="516" class="grid-lbl">11</text>
+  <text x="40" y="550" class="grid-lbl">12</text>
+  <text x="40" y="584" class="grid-lbl">13</text>
+  <text x="40" y="618" class="grid-lbl">14</text>
+  <text x="40" y="652" class="grid-lbl">15</text>
+  <text x="40" y="686" class="grid-lbl">16</text>
+  <text x="40" y="720" class="grid-lbl">17</text>
+
+  
+  <g stroke="#e0d6c3" stroke-width="0.9">
+    <line x1="260" y1="146" x2="260" y2="732" />
+    <line x1="314" y1="146" x2="314" y2="732" />
+    <line x1="368" y1="146" x2="368" y2="732" />
+    <line x1="422" y1="146" x2="422" y2="732" />
+    <line x1="476" y1="146" x2="476" y2="732" />
+    <line x1="530" y1="146" x2="530" y2="732" />
+    <line x1="584" y1="146" x2="584" y2="732" />
+    <line x1="638" y1="146" x2="638" y2="732" />
+    <line x1="56" y1="172" x2="656" y2="172" />
+    <line x1="56" y1="206" x2="656" y2="206" />
+    <line x1="56" y1="240" x2="656" y2="240" />
+    <line x1="56" y1="274" x2="656" y2="274" />
+    <line x1="56" y1="308" x2="656" y2="308" />
+    <line x1="56" y1="342" x2="656" y2="342" />
+    <line x1="56" y1="376" x2="656" y2="376" />
+    <line x1="56" y1="410" x2="656" y2="410" />
+    <line x1="56" y1="444" x2="656" y2="444" />
+    <line x1="56" y1="478" x2="656" y2="478" />
+    <line x1="56" y1="512" x2="656" y2="512" />
+    <line x1="56" y1="546" x2="656" y2="546" />
+    <line x1="56" y1="580" x2="656" y2="580" />
+    <line x1="56" y1="614" x2="656" y2="614" />
+    <line x1="56" y1="648" x2="656" y2="648" />
+    <line x1="56" y1="682" x2="656" y2="682" />
+    <line x1="56" y1="716" x2="656" y2="716" />
+  </g>
+
+  
+  
+  
+  <rect x="320" y="192" width="150" height="402" rx="5" class="gal-body" />
+  
+  <path d="M 383 594 A 12 12 0 0 1 407 594" fill="#f7f4e8" stroke="#5b21b6" stroke-width="2.2" />
+  <text x="418" y="366" class="gal-title">下層: GAL22V10D</text>
+  <text x="418" y="384" class="ic-sub">25LP (直付け)</text>
+  <text x="418" y="402" class="ic-warn">180度逆向き</text>
+  <text x="418" y="418" class="ic-warn">(切り欠き下)</text>
+
+  
+  
+  
+  <rect x="246" y="150" width="352" height="480" rx="8" class="rom-body" />
+  
+  <path d="M 408 150 A 14 14 0 0 0 436 150" fill="#f7f4e8" stroke="#0f172a" stroke-width="2.2" />
+  
+  <text x="422" y="180" class="ic-title">上層: 27C256 (切り欠き上 / 2段ソケット)</text>
+  
+  <rect x="384" y="250" width="78" height="42" rx="12" class="rom-window" />
+  <text x="423" y="275" class="ic-sub">27C256 窓</text>
+
+  
+  
+  
+  
+  <line x1="190" y1="172" x2="260" y2="172" class="wire-vcc" />
+  <text x="184" y="176" class="net-vcc" text-anchor="end">+5V</text>
+
+  <line x1="584" y1="172" x2="690" y2="172" class="wire-vcc" />
+  <line x1="654" y1="158" x2="654" y2="172" class="wire-vcc" />
+  <circle cx="654" cy="172" r="3" class="junc-vcc" />
+  <text x="654" y="153" class="net-vcc" text-anchor="middle">+5V</text>
+  
+  <line x1="690" y1="165" x2="690" y2="179" class="wire-sig" />
+  <line x1="696" y1="165" x2="696" y2="179" class="wire-sig" />
+  <line x1="696" y1="172" x2="712" y2="172" class="wire-gnd" />
+  <line x1="712" y1="172" x2="712" y2="206" class="wire-gnd" />
+  <text x="693" y="160" class="grid-lbl">0.1uF</text>
+
+  
+  <line x1="260" y1="206" x2="712" y2="206" class="wire-gnd" />
+  <line x1="476" y1="206" x2="476" y2="240" class="wire-gnd" />
+  <line x1="476" y1="240" x2="584" y2="240" class="wire-gnd" />
+  <line x1="584" y1="206" x2="584" y2="240" class="wire-gnd" />
+  <circle cx="314" cy="206" r="3" class="junc-gnd" />
+  <circle cx="476" cy="206" r="3" class="junc-gnd" />
+  <circle cx="584" cy="206" r="3" class="junc-gnd" />
+  <text x="720" y="203" class="net-gnd">GND</text>
+  <text x="720" y="217" class="net-gnd">(上端一括)</text>
+
+  
+  <line x1="260" y1="240" x2="314" y2="240" class="wire-direct" />
+  <line x1="260" y1="274" x2="314" y2="274" class="wire-direct" />
+  <line x1="260" y1="308" x2="314" y2="308" class="wire-direct" />
+  <line x1="260" y1="342" x2="314" y2="342" class="wire-direct" />
+  <line x1="260" y1="376" x2="314" y2="376" class="wire-direct" />
+  <line x1="260" y1="410" x2="314" y2="410" class="wire-direct" />
+  <line x1="260" y1="444" x2="314" y2="444" class="wire-direct" />
+  <line x1="260" y1="478" x2="314" y2="478" class="wire-direct" />
+
+  
+  <line x1="476" y1="478" x2="584" y2="478" class="wire-direct" />
+  <line x1="476" y1="512" x2="584" y2="512" class="wire-direct" />
+  <text x="548" y="472" class="net-dir" text-anchor="middle">直結</text>
+  <text x="548" y="506" class="net-dir" text-anchor="middle">直結</text>
+
+  
+  <line x1="584" y1="274" x2="644" y2="274" class="wire-sig" />
+  <text x="650" y="278" class="net-lbl">BTN1 (10kプルアップ)</text>
+
+  <line x1="584" y1="308" x2="644" y2="308" class="wire-sig" />
+  <text x="650" y="312" class="net-lbl">BTN2 (10kプルアップ)</text>
+
+  <line x1="584" y1="342" x2="644" y2="342" class="wire-sig" />
+  <text x="650" y="346" class="net-lbl">SW2 (10kプルアップ)</text>
+
+  <line x1="584" y1="376" x2="644" y2="376" class="wire-gnd" />
+  <text x="650" y="380" class="net-gnd">GND (/OE)</text>
+
+  <line x1="584" y1="410" x2="644" y2="410" class="wire-sig" />
+  <text x="650" y="414" class="net-lbl">SW1 (10kプルアップ)</text>
+
+  <line x1="584" y1="444" x2="644" y2="444" class="wire-gnd" />
+  <text x="650" y="448" class="net-gnd">GND (/CE)</text>
+
+  
+  <line x1="68" y1="342" x2="68" y2="498" class="wire-gnd" />
+  <text x="68" y="514" class="net-gnd" text-anchor="middle">GND</text>
+  
+  <line x1="68" y1="342" x2="260" y2="342" class="wire-led" />
+  <rect x="134" y="336" width="38" height="12" class="comp-box" />
+  <text x="153" y="332" class="grid-lbl">1kΩ</text>
+  <text x="98" y="335" class="net-led" text-anchor="middle">LED4</text>
+  
+  <line x1="68" y1="376" x2="260" y2="376" class="wire-led" />
+  <rect x="134" y="370" width="38" height="12" class="comp-box" />
+  <text x="153" y="366" class="grid-lbl">1kΩ</text>
+  <text x="98" y="369" class="net-led" text-anchor="middle">LED3</text>
+  
+  <line x1="68" y1="410" x2="260" y2="410" class="wire-led" />
+  <rect x="134" y="404" width="38" height="12" class="comp-box" />
+  <text x="153" y="400" class="grid-lbl">1kΩ</text>
+  <text x="98" y="403" class="net-led" text-anchor="middle">LED2</text>
+  
+  <line x1="68" y1="444" x2="260" y2="444" class="wire-led" />
+  <rect x="134" y="438" width="38" height="12" class="comp-box" />
+  <text x="153" y="434" class="grid-lbl">1kΩ</text>
+  <text x="98" y="437" class="net-led" text-anchor="middle">LED1</text>
+  
+  <line x1="68" y1="478" x2="260" y2="478" class="wire-led" />
+  <rect x="134" y="472" width="38" height="12" class="comp-box" />
+  <text x="153" y="468" class="grid-lbl">1kΩ</text>
+  <text x="98" y="471" class="net-led" text-anchor="middle">LED0</text>
+
+  
+  <line x1="194" y1="614" x2="260" y2="614" class="wire-gnd" />
+  <text x="188" y="618" class="net-gnd" text-anchor="end">GND (14番)</text>
+
+  
+  <path d="M 314 580 L 314 644 L 218 644" class="wire-vcc" />
+  <circle cx="236" cy="644" r="3" class="junc-vcc" />
+  <text x="212" y="648" class="net-vcc" text-anchor="end">+5V (GAL 24番)</text>
+  <line x1="236" y1="644" x2="236" y2="668" class="wire-vcc" />
+  <line x1="228" y1="668" x2="244" y2="668" class="wire-sig" />
+  <line x1="228" y1="674" x2="244" y2="674" class="wire-sig" />
+  <line x1="236" y1="674" x2="236" y2="692" class="wire-gnd" />
+  <text x="236" y="706" class="net-gnd" text-anchor="middle">GND</text>
+  <text x="222" y="675" class="grid-lbl" text-anchor="end">0.1uF</text>
+
+  
+  
+  
+  <rect x="264" y="658" width="500" height="148" rx="6" class="osc-box" />
+  <text x="514" y="676" class="net-clk" text-anchor="middle">下端空きエリア: 内蔵RC発振回路 (速度調整ボリューム付き)</text>
+
+  
+  <path d="M 314 512 L 282 512 L 282 762 L 302 762" class="wire-clk" />
+
+  
+  <path d="M 314 546 L 298 546 L 298 704 L 514 704" class="wire-clk" />
+  <line x1="476" y1="580" x2="476" y2="704" class="wire-clk" />
+  <circle cx="476" cy="704" r="3.2" class="junc-clk" />
+  <text x="387" y="697" class="net-clk" text-anchor="middle">23番→1番 CLK直結</text>
+
+  
+  <line x1="514" y1="704" x2="514" y2="726" class="wire-clk" />
+  <line x1="502" y1="726" x2="526" y2="726" class="wire-sig" />
+  <line x1="502" y1="733" x2="526" y2="733" class="wire-sig" />
+  <line x1="514" y1="733" x2="514" y2="762" class="wire-clk" />
+  <text x="534" y="728" class="net-clk">C: 無極性 22-47uF</text>
+  <text x="534" y="742" class="grid-lbl" text-anchor="start">(積層セラミック等)</text>
+
+  
+  <rect x="302" y="755" width="52" height="14" class="comp-box" />
+  <text x="328" y="786" class="grid-lbl">保護470Ω</text>
+  <line x1="354" y1="762" x2="376" y2="762" class="wire-clk" />
+  
+  <rect x="376" y="755" width="74" height="14" class="comp-box" />
+  <line x1="398" y1="774" x2="428" y2="750" class="wire-sig" />
+  <polygon points="428,750 420,751 424,757" fill="#1e293b" />
+  <text x="434" y="786" class="net-clk" text-anchor="middle">VR: 2k-5kΩ (速度調整)</text>
+
+  <line x1="450" y1="762" x2="642" y2="762" class="wire-clk" />
+  <circle cx="514" cy="762" r="3.2" class="junc-clk" />
+
+  <rect x="642" y="755" width="60" height="14" class="comp-box" />
+  <text x="672" y="786" class="grid-lbl">Rs: 1kΩ</text>
+
+  
+  <path d="M 476 546 L 530 546 L 530 642 L 726 642 L 726 762 L 702 762" class="wire-clk" />
+  <text x="724" y="636" class="net-clk" text-anchor="end">← 2番ピン(OSC_IN)へ</text>
+
+  
+  
+  
+  
+  <g>
+    <circle cx="260" cy="172" r="5.5" class="pad-rom" /><text x="246" y="165" class="pin-num-rom" text-anchor="end">1:VPP</text>
+    <circle cx="260" cy="206" r="5.5" class="pad-rom" /><text x="246" y="210" class="pin-num-rom" text-anchor="end">2:A12</text>
+    <circle cx="260" cy="240" r="5.5" class="pad-rom" /><text x="246" y="244" class="pin-num-rom" text-anchor="end">3:A7</text>
+    <circle cx="260" cy="274" r="5.5" class="pad-rom" /><text x="246" y="278" class="pin-num-rom" text-anchor="end">4:A6</text>
+    <circle cx="260" cy="308" r="5.5" class="pad-rom" /><text x="246" y="312" class="pin-num-rom" text-anchor="end">5:A5</text>
+    <circle cx="260" cy="342" r="5.5" class="pad-rom" /><text x="246" y="336" class="pin-num-rom" text-anchor="end">6:A4</text>
+    <circle cx="260" cy="376" r="5.5" class="pad-rom" /><text x="246" y="370" class="pin-num-rom" text-anchor="end">7:A3</text>
+    <circle cx="260" cy="410" r="5.5" class="pad-rom" /><text x="246" y="404" class="pin-num-rom" text-anchor="end">8:A2</text>
+    <circle cx="260" cy="444" r="5.5" class="pad-rom" /><text x="246" y="438" class="pin-num-rom" text-anchor="end">9:A1</text>
+    <circle cx="260" cy="478" r="5.5" class="pad-rom" /><text x="246" y="472" class="pin-num-rom" text-anchor="end">10:A0</text>
+    <circle cx="260" cy="512" r="5.5" class="pad-rom" /><text x="246" y="516" class="pin-num-rom" text-anchor="end">11:DQ0*</text>
+    <circle cx="260" cy="546" r="5.5" class="pad-rom" /><text x="246" y="550" class="pin-num-rom" text-anchor="end">12:DQ1*</text>
+    <circle cx="260" cy="580" r="5.5" class="pad-rom" /><text x="246" y="584" class="pin-num-rom" text-anchor="end">13:DQ2*</text>
+    <circle cx="260" cy="614" r="5.5" class="pad-rom" /><text x="246" y="607" class="pin-num-rom" text-anchor="end">14:GND</text>
+  </g>
+
+  
+  <g>
+    <circle cx="584" cy="172" r="5.5" class="pad-rom" /><text x="596" y="165" class="pin-num-rom">28:VCC</text>
+    <circle cx="584" cy="206" r="5.5" class="pad-rom" /><text x="596" y="200" class="pin-num-rom">27:A14</text>
+    <circle cx="584" cy="240" r="5.5" class="pad-rom" /><text x="596" y="244" class="pin-num-rom">26:A13</text>
+    <circle cx="584" cy="274" r="5.5" class="pad-rom" /><text x="596" y="268" class="pin-num-rom">25:A8</text>
+    <circle cx="584" cy="308" r="5.5" class="pad-rom" /><text x="596" y="302" class="pin-num-rom">24:A9</text>
+    <circle cx="584" cy="342" r="5.5" class="pad-rom" /><text x="596" y="336" class="pin-num-rom">23:A11</text>
+    <circle cx="584" cy="376" r="5.5" class="pad-rom" /><text x="596" y="370" class="pin-num-rom">22:/OE</text>
+    <circle cx="584" cy="410" r="5.5" class="pad-rom" /><text x="596" y="404" class="pin-num-rom">21:A10</text>
+    <circle cx="584" cy="444" r="5.5" class="pad-rom" /><text x="596" y="438" class="pin-num-rom">20:/CE</text>
+    <circle cx="584" cy="478" r="5.5" class="pad-rom" /><text x="596" y="482" class="pin-num-rom">19:DQ7</text>
+    <circle cx="584" cy="512" r="5.5" class="pad-rom" /><text x="596" y="516" class="pin-num-rom">18:DQ6</text>
+    <circle cx="584" cy="546" r="5.5" class="pad-rom" /><text x="596" y="550" class="pin-num-rom">17:DQ5*</text>
+    <circle cx="584" cy="580" r="5.5" class="pad-rom" /><text x="596" y="584" class="pin-num-rom">16:DQ4*</text>
+    <circle cx="584" cy="614" r="5.5" class="pad-rom" /><text x="596" y="618" class="pin-num-rom">15:DQ3*</text>
+  </g>
+
+  
+  <g>
+    <circle cx="314" cy="206" r="5.5" class="pad-gal" /><text x="324" y="200" class="pin-num-gal">13:NC</text>
+    <circle cx="314" cy="240" r="5.5" class="pad-gal" /><text x="324" y="244" class="pin-num-gal">14:Q7</text>
+    <circle cx="314" cy="274" r="5.5" class="pad-gal" /><text x="324" y="278" class="pin-num-gal">15:Q6</text>
+    <circle cx="314" cy="308" r="5.5" class="pad-gal" /><text x="324" y="312" class="pin-num-gal">16:Q5</text>
+    <circle cx="314" cy="342" r="5.5" class="pad-gal" /><text x="324" y="346" class="pin-num-gal">17:Q4</text>
+    <circle cx="314" cy="376" r="5.5" class="pad-gal" /><text x="324" y="380" class="pin-num-gal">18:Q3</text>
+    <circle cx="314" cy="410" r="5.5" class="pad-gal" /><text x="324" y="414" class="pin-num-gal">19:Q2</text>
+    <circle cx="314" cy="444" r="5.5" class="pad-gal" /><text x="324" y="448" class="pin-num-gal">20:Q1</text>
+    <circle cx="314" cy="478" r="5.5" class="pad-gal" /><text x="324" y="482" class="pin-num-gal">21:Q0</text>
+    <circle cx="314" cy="512" r="5.5" class="pad-gal" /><text x="324" y="516" class="pin-num-gal">22:OSC1</text>
+    <circle cx="314" cy="546" r="5.5" class="pad-gal" /><text x="324" y="550" class="pin-num-gal">23:OSC2</text>
+    <circle cx="314" cy="580" r="5.5" class="pad-gal" /><text x="324" y="584" class="pin-num-gal">24:VCC</text>
+  </g>
+
+  
+  <g>
+    <circle cx="476" cy="206" r="5.5" class="pad-gal" /><text x="486" y="200" class="pin-num-gal">12:GND</text>
+    <circle cx="476" cy="240" r="5.5" class="pad-gal" /><text x="486" y="234" class="pin-num-gal">11:NC</text>
+    <circle cx="476" cy="274" r="5.5" class="pad-gal" /><text x="486" y="278" class="pin-num-gal">10:D0*</text>
+    <circle cx="476" cy="308" r="5.5" class="pad-gal" /><text x="486" y="312" class="pin-num-gal">9:D1*</text>
+    <circle cx="476" cy="342" r="5.5" class="pad-gal" /><text x="486" y="346" class="pin-num-gal">8:D2*</text>
+    <circle cx="476" cy="376" r="5.5" class="pad-gal" /><text x="486" y="380" class="pin-num-gal">7:D3*</text>
+    <circle cx="476" cy="410" r="5.5" class="pad-gal" /><text x="486" y="414" class="pin-num-gal">6:D4*</text>
+    <circle cx="476" cy="444" r="5.5" class="pad-gal" /><text x="486" y="448" class="pin-num-gal">5:D5*</text>
+    <circle cx="476" cy="478" r="5.5" class="pad-gal" /><text x="486" y="472" class="pin-num-gal">4:D7</text>
+    <circle cx="476" cy="512" r="5.5" class="pad-gal" /><text x="486" y="506" class="pin-num-gal">3:D6</text>
+    <circle cx="476" cy="546" r="5.5" class="pad-gal" /><text x="466" y="550" class="pin-num-gal" text-anchor="end">2:OSC_IN</text>
+    <circle cx="476" cy="580" r="5.5" class="pad-gal" /><text x="466" y="584" class="pin-num-gal" text-anchor="end">1:CLK</text>
+  </g>
+
+  
+  
+  
+  <rect x="796" y="86" width="500" height="234" rx="6" class="panel" />
+  <text x="812" y="108" class="panel-title">断面構造図 (横から見た2段重ねの高さ・干渉チェック)</text>
+  <line x1="812" y1="116" x2="1280" y2="116" stroke="#cbd5e1" stroke-width="1" />
+
+  
+  <rect x="836" y="252" width="424" height="14" class="pcb-side" />
+  <text x="1048" y="263" class="grid-lbl">ユニバーサル基板 (t=1.6mm)</text>
+
+  
+  <line x1="940" y1="234" x2="940" y2="274" class="pin-leg" />
+  <line x1="1090" y1="234" x2="1090" y2="274" class="pin-leg" />
+  <rect x="946" y="218" width="138" height="24" rx="3" class="ic-side-gal" />
+  <text x="1015" y="234" fill="#ffffff" font-size="11px" font-weight="bold" text-anchor="middle">下層: GAL22V10D 直付け</text>
+
+  
+  <line x1="890" y1="176" x2="890" y2="274" class="pin-leg" />
+  <line x1="1190" y1="176" x2="1190" y2="274" class="pin-leg" />
+  <rect x="880" y="220" width="20" height="32" rx="2" class="sock-side" />
+  <rect x="1180" y="220" width="20" height="32" rx="2" class="sock-side" />
+  <rect x="880" y="186" width="20" height="32" rx="2" class="sock-side" />
+  <rect x="1180" y="186" width="20" height="32" rx="2" class="sock-side" />
+  
+  <rect x="897" y="156" width="286" height="28" rx="4" class="ic-side-rom" />
+  <rect x="1005" y="152" width="70" height="8" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+  <text x="1040" y="174" fill="#ffffff" font-size="11.5px" font-weight="bold" text-anchor="middle">上層: 27C256 (窓付きEPROM)</text>
+
+  
+  <text x="838" y="212" class="net-lbl" text-anchor="middle">丸ピン</text>
+  <text x="838" y="225" class="net-lbl" text-anchor="middle">2段重ね</text>
+  <line x1="860" y1="216" x2="878" y2="216" class="dim-line" />
+  <text x="1040" y="205" class="net-dir" text-anchor="middle">↑ すき間確保 (非接触) ↑</text>
+
+  
+  <text x="890" y="288" class="pin-num-rom" text-anchor="middle">C0</text>
+  <text x="940" y="288" class="pin-num-gal" text-anchor="middle">C1</text>
+  <text x="1090" y="288" class="pin-num-gal" text-anchor="middle">C4</text>
+  <text x="1190" y="288" class="pin-num-rom" text-anchor="middle">C6</text>
+  <text x="915" y="306" class="grid-lbl">2.54mm</text>
+  <text x="1015" y="306" class="grid-lbl">7.62mm (3穴)</text>
+  <text x="1140" y="306" class="grid-lbl">5.08mm (2穴)</text>
+
+  
+  
+  
+  <rect x="796" y="336" width="500" height="272" rx="6" class="panel" />
+  <text x="812" y="358" class="panel-title">裏面 (はんだ面) 残り6本のデータ配線リスト (*印ピン)</text>
+  <line x1="812" y1="366" x2="1280" y2="366" stroke="#cbd5e1" stroke-width="1" />
+  <text x="812" y="384" class="panel-text">緑太線の10本は隣・2穴で直結。データ線は残り以下6本のみジャンパ配線：</text>
+
+  
+  <text x="818" y="408" class="panel-text" font-weight="bold">信号名</text>
+  <text x="880" y="408" class="panel-text" font-weight="bold">27C256側 (元)</text>
+  <text x="1050" y="408" class="panel-text" font-weight="bold">GAL22V10D側 (先)</text>
+  <line x1="812" y1="414" x2="1280" y2="414" stroke="#cbd5e1" stroke-width="1" />
+
+  
+  <text x="818" y="434" class="panel-text" font-weight="bold">DQ0</text>
+  <text x="880" y="434" class="panel-text">11番ピン (C0, 11行)</text>
+  <text x="1050" y="434" class="panel-text">→ 10番ピン D0 (C4, 4行)</text>
+
+  <text x="818" y="454" class="panel-text" font-weight="bold">DQ1</text>
+  <text x="880" y="454" class="panel-text">12番ピン (C0, 12行)</text>
+  <text x="1050" y="454" class="panel-text">→  9番ピン D1 (C4, 5行)</text>
+
+  <text x="818" y="474" class="panel-text" font-weight="bold">DQ2</text>
+  <text x="880" y="474" class="panel-text">13番ピン (C0, 13行)</text>
+  <text x="1050" y="474" class="panel-text">→  8番ピン D2 (C4, 6行)</text>
+
+  <text x="818" y="494" class="panel-text" font-weight="bold">DQ3</text>
+  <text x="880" y="494" class="panel-text">15番ピン (C6, 14行)</text>
+  <text x="1050" y="494" class="panel-text">→  7番ピン D3 (C4, 7行)</text>
+
+  <text x="818" y="514" class="panel-text" font-weight="bold">DQ4</text>
+  <text x="880" y="514" class="panel-text">16番ピン (C6, 13行)</text>
+  <text x="1050" y="514" class="panel-text">→  6番ピン D4 (C4, 8行)</text>
+
+  <text x="818" y="534" class="panel-text" font-weight="bold">DQ5</text>
+  <text x="880" y="534" class="panel-text">17番ピン (C6, 12行)</text>
+  <text x="1050" y="534" class="panel-text">→  5番ピン D5 (C4, 9行)</text>
+
+  <line x1="812" y1="548" x2="1280" y2="548" stroke="#cbd5e1" stroke-width="1" />
+  <text x="812" y="568" class="panel-text" font-weight="bold">共通電源の渡し線 (裏面で確実に接続):</text>
+  <text x="812" y="586" class="panel-text">・+5V: ROM 1番 / 28番 ⇔ GAL 24番 ⇔ 10kプルアップ4本</text>
+  <text x="812" y="601" class="panel-text">・GND: 上端GNDライン ⇔ ROM 14番 / 20番 / 22番 ⇔ LED・SW</text>
+
+  
+  
+  
+  <rect x="796" y="624" width="500" height="194" rx="6" class="panel" />
+  <text x="812" y="646" class="panel-title">失敗しないハンダ付け・実装手順</text>
+  <line x1="812" y1="654" x2="1280" y2="654" stroke="#cbd5e1" stroke-width="1" />
+  <text x="812" y="676" class="panel-text">1. 先に図面1/2 (ブレッドボード) でVR速度範囲と全4ゲームを確認する。</text>
+  <text x="812" y="698" class="panel-text">   ※基板直付け後はGALの抜き差しができないため必須。</text>
+  <text x="812" y="720" class="panel-text">2. 基板に GAL22V10D を【切り欠き下】で直付けし、発振部品を実装。</text>
+  <text x="812" y="742" class="panel-text">3. 27C256用丸ピンソケット(2段重ね)を C0・C6 列へハンダ付け。</text>
+  <text x="812" y="764" class="panel-text">4. 裏面で緑太線10本・上端GND・残り6本(DQ0-5)・電源を配線。</text>
+  <text x="812" y="786" class="panel-text">5. テスターで +5V と GND のショート確認後、27C256 を挿して通電。</text>
+  <text x="812" y="806" class="net-vcc">   ★注意: 27C256は【切り欠き上】、GALは【切り欠き下】で逆向き!</text>
+
+  
+  
+  
+  <rect x="24" y="834" width="1272" height="136" rx="6" class="panel" />
+  <text x="42" y="856" class="panel-title">配線色・凡例 ＆ 基板レイアウト・速度調整のポイント (2/2)</text>
+  <line x1="42" y1="864" x2="1278" y2="864" stroke="#cbd5e1" stroke-width="1" />
+
+  
+  <line x1="44" y1="886" x2="84" y2="886" class="wire-direct" />
+  <text x="92" y="890" class="panel-text">最短直結 (1穴=2.54mm / 2穴=5.08mm、スズメッキ線等で直結)</text>
+
+  <line x1="514" y1="886" x2="554" y2="886" class="wire-vcc" />
+  <text x="562" y="890" class="panel-text">+5V 電源ライン</text>
+
+  <line x1="696" y1="886" x2="736" y2="886" class="wire-gnd" />
+  <text x="744" y="890" class="panel-text">GND ライン</text>
+
+  <line x1="858" y1="886" x2="898" y2="886" class="wire-clk" />
+  <text x="906" y="890" class="panel-text">内蔵RCクロック発振回路</text>
+
+  <line x1="1088" y1="886" x2="1128" y2="886" class="wire-led" />
+  <text x="1136" y="890" class="panel-text">LED出力 (1kΩ)</text>
+
+  
+  <text x="44" y="916" class="panel-text">・速度調整ボリューム(VR)は 2kΩ〜5kΩ を使用してください (10kΩ以上はLattice製GALの内部プルアップにより発振停止しやすくなります)。</text>
+  <text x="44" y="936" class="panel-text">・直列の保護抵抗 470Ω は、VRを最小(0Ω)まで回したときに GAL 22番ピン(OSC1)を過電流から守るため必須です。</text>
+  <text x="44" y="956" class="panel-text">・27C256用丸ピンソケットはオープンフレーム型(中央に枠がないタイプ)を使うと、下層の GAL22V10D に干渉せずスッキリ隠せます。</text>
+</svg>

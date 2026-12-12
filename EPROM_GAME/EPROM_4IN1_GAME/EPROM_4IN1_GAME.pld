@@ -1,0 +1,53 @@
+Name     GAL574 ;
+PartNo   00 ;
+Date     2026/12/10 ;
+Revision 0.01 ;
+Designer yas ;
+Company  EPROM-Only Project ;
+Assembly None ;
+Location None ;
+Device   g16v8 ;
+
+/*
+================================================================================
+Project: 2-Chip EPROM-Only 4-in-1 Mini Game Machine
+File:    GAL574_v0.01.pld
+Version: 0.01
+Change History:
+  - v0.01: Initial release. 8-bit D Flip-Flop (74HC574 compatible data/output
+           pinout) for GAL16V8 Registered mode.
+           Pin 1 = CLK, Pin 11 = /OE (GND), Pins 2-9 = D0-D7, Pins 19-12 = Q0-Q7.
+================================================================================
+*/
+
+/* *************** INPUT PINS *********************/
+PIN 1  = CLK ; /* Clock input (10-15Hz) */
+PIN 2  = D0  ; /* From 27C256 D0 (Pin 11) */
+PIN 3  = D1  ; /* From 27C256 D1 (Pin 12) */
+PIN 4  = D2  ; /* From 27C256 D2 (Pin 13) */
+PIN 5  = D3  ; /* From 27C256 D3 (Pin 15) */
+PIN 6  = D4  ; /* From 27C256 D4 (Pin 16) */
+PIN 7  = D5  ; /* From 27C256 D5 (Pin 17) */
+PIN 8  = D6  ; /* From 27C256 D6 (Pin 18) */
+PIN 9  = D7  ; /* From 27C256 D7 (Pin 19) */
+PIN 11 = !OE ; /* Output Enable (Connect to GND) */
+
+/* *************** OUTPUT PINS ********************/
+PIN 19 = Q0  ; /* To 27C256 A0 (Pin 10) + LED0 */
+PIN 18 = Q1  ; /* To 27C256 A1 (Pin 9)  + LED1 */
+PIN 17 = Q2  ; /* To 27C256 A2 (Pin 8)  + LED2 */
+PIN 16 = Q3  ; /* To 27C256 A3 (Pin 7)  + LED3 */
+PIN 15 = Q4  ; /* To 27C256 A4 (Pin 6)  + LED4 */
+PIN 14 = Q5  ; /* To 27C256 A5 (Pin 5)  Internal State */
+PIN 13 = Q6  ; /* To 27C256 A6 (Pin 4)  Internal State */
+PIN 12 = Q7  ; /* To 27C256 A7 (Pin 3)  Internal State */
+
+/* *************** LOGIC EQUATIONS ****************/
+Q0.d = D0 ;
+Q1.d = D1 ;
+Q2.d = D2 ;
+Q3.d = D3 ;
+Q4.d = D4 ;
+Q5.d = D5 ;
+Q6.d = D6 ;
+Q7.d = D7 ;
