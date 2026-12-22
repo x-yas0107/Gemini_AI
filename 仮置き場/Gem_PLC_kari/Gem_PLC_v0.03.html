@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<!--
+================================================================================
+  Project Name : Gem_PLC (Browser-based Ladder Sequencer for CH32V003 / CH32V006)
+  Version      : v0.03
+  Date         : 2026-12-22
+  Description  : 三菱GX Works2風UI・ラダーエディタ・TSSOP20ピン設定・
+                 CH32V拡張子機設定・簡易シミュレーション機能（単一HTML試作版）
+  Change History:
+    v0.01 (2026-12-22) : 初版作成
+      - GX Works2風画面レイアウト（ツールバー、プロジェクトツリー、11列グリッド、ステータスバー）
+      - 未変換グレー背景 / F4変換白背景 / シミュレーションON青色ハイライト
+      - 初期命令セット実装（F5/F6/Shift+F5/Shift+F6/F7/F8/F9/Shift+F9、入力ガイド付）
+      - 親機TSSOP20ピン設定（電源/シリアル/SWIO/NRST固定、クロック/I2C連動ロック、X負論理標準）
+      - 拡張子機設定（100〜400番台汎用I/O、700番台エンコーダ C251〜C254）
+      - ブラウザ内簡易シミュレータ（X/Y/M/M8000系クロック/T/C/C251/D動作確認）
+    v0.02 (2026-12-22) : シミュレータ入力スイッチ反応不具合修正
+      - シミュレーション実行中にXボタン/YランプのDOMを再生成しないよう分離（rebuildSimIO / updateSimPanelState）
+      - X入力スイッチをmousedownイベント対応に変更し、押下時の反応性を改善
+    v0.03 (2026-12-22) : プロジェクト保存・読込機能と5種類の学習サンプル回路を追加
+      - ラダー図・CPU・ピン設定・拡張子機設定のJSONファイル保存/読込機能を追加
+      - ツールバーに5種類のサンプル回路切替プルダウンを追加（自己保持＋点滅、PLS＋カウンタ、MOVタイマー切替、加減算＋比較、エンコーダC251位置判定）
+      - 選択中サンプルの操作ガイドバーをラダー画面上部に表示
+================================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gem_PLC v0.03 - CH32V Ladder Sequencer</title>
+<style>
+  :root {
+    --bg-app: #e8ecf1;
+    --bg-panel: #f5f7fa;
+    --bg-toolbar: #dce3ec;
+    --border-color: #aeb8c4;
+    --navy-dark: #1f3864;
+    --navy-mid: #2f5597;
+    --unconverted-bg: #d9dde2;
+    --converted-bg: #ffffff;
+    --sim-on-blue: #1e70ff;
+    --sim-on-bg: #dbeafe;
+    --cursor-border: #0052cc;
+    --text-main: #1f2328;
+    --text-muted: #57606a;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    margin: 0; padding: 0;
+    font-family: "Meiryo UI", "Segoe UI", sans-serif;
+    font-size: 12px; color: var(--text-main);
+    background: var(--bg-app);
+    display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+  }
+
+  /* Header / Toolbar */
+  .topbar {
+    background: var(--navy-dark); color: #fff;
+    padding: 4px 10px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; font-weight: bold;
+  }
+  .topbar .ver { font-size: 11px; font-weight: normal; color: #cbd5e1; margin-left: 8px; }
+  .toolbar {
+    background: var(--bg-toolbar); border-bottom: 1px solid var(--border-color);
+    padding: 4px 8px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+  }
+  .tb-group {
+    display: flex; gap: 3px; align-items: center;
+    padding-right: 6px; margin-right: 4px; border-right: 1px solid var(--border-color);
+  }
+  .tb-group:last-child { border-right: none; }
+  button.tb-btn {
+    background: #fff; border: 1px solid #9aa5b1; border-radius: 3px;
+    padding: 3px 7px; font-size: 11px; cursor: pointer; color: var(--text-main);
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  button.tb-btn:hover { background: #edf2f8; border-color: var(--navy-mid); }
+  button.tb-btn:active { background: #d0dff0; }
+  button.tb-btn.primary { background: var(--navy-mid); color: #fff; border-color: var(--navy-dark); font-weight: bold; }
+  button.tb-btn.primary:hover { background: #24447d; }
+  button.tb-btn.sim-active { background: #16a34a; color: #fff; border-color: #14532d; font-weight: bold; }
+  button.tb-btn.danger { background: #fee2e2; color: #991b1b; border-color: #f87171; }
+  select.tb-select {
+    padding: 2px 6px; font-size: 11px; border: 1px solid #9aa5b1; border-radius: 3px; background: #fff;
+  }
+  .key-hint { font-size: 9px; color: #64748b; background: #f1f5f9; padding: 0 3px; border-radius: 2px; border: 1px solid #cbd5e1; }
+
+  /* Main Layout */
+  .main-container {
+    display: flex; flex: 1; overflow: hidden;
+  }
+
+  /* Left Tree */
+  .sidebar {
+    width: 210px; background: var(--bg-panel); border-right: 1px solid var(--border-color);
+    display: flex; flex-direction: column; overflow-y: auto;
+  }
+  .sidebar-title {
+    background: #cbd5e1; padding: 5px 8px; font-weight: bold; font-size: 11px; color: var(--navy-dark);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .tree-list { list-style: none; margin: 0; padding: 6px; }
+  .tree-item {
+    padding: 6px 8px; border-radius: 3px; cursor: pointer; margin-bottom: 2px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tree-item:hover { background: #e2e8f0; }
+  .tree-item.active { background: var(--navy-mid); color: #fff; font-weight: bold; }
+  .tree-sub { padding-left: 20px; font-size: 11px; }
+
+  /* Center Workspace */
+  .workspace {
+    flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative;
+  }
+  .view-pane {
+    display: none; flex: 1; overflow: auto; padding: 10px;
+  }
+  .view-pane.active { display: flex; flex-direction: column; }
+
+  /* Sample Guide Banner */
+  .sample-banner {
+    background: #edf2f8; border: 1px solid #bfdbfe; border-left: 4px solid var(--navy-mid);
+    padding: 6px 10px; margin-bottom: 8px; border-radius: 3px;
+    font-size: 11px; color: #1e293b; line-height: 1.4;
+  }
+
+  /* Ladder Grid */
+  .ladder-wrap {
+    flex: 1; overflow: auto; border: 1px solid var(--border-color);
+    background: var(--unconverted-bg); padding: 8px;
+  }
+  .ladder-wrap.converted { background: var(--converted-bg); }
+  table.ladder-table {
+    border-collapse: collapse; table-layout: fixed;
+    border-left: 4px solid #1e293b; border-right: 4px solid #1e293b;
+    background: transparent;
+  }
+  .ladder-table td {
+    width: 82px; height: 54px; padding: 0; position: relative;
+    border: 1px dotted rgba(100,116,139,0.28);
+    vertical-align: middle; text-align: center; cursor: cell;
+  }
+  .ladder-table td.row-num {
+    width: 36px; background: #eef2f6; color: #475569; font-size: 10px;
+    border-right: 3px solid #1e293b; border-left: none; cursor: default;
+  }
+  .ladder-table td.col-out {
+    width: 112px; background: rgba(241,245,249,0.35);
+  }
+  .ladder-table td.selected {
+    outline: 2px solid var(--cursor-border); outline-offset: -2px;
+    background: rgba(59,130,246,0.12);
+  }
+
+  /* Ladder Elements Drawing */
+  .cell-inner {
+    width: 100%; height: 100%; position: relative; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .wire-h {
+    position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: #1e293b; z-index: 1;
+  }
+  .wire-h-left {
+    position: absolute; top: 50%; left: 0; width: 22px; height: 2px; background: #1e293b; z-index: 1;
+  }
+  .wire-h-right {
+    position: absolute; top: 50%; right: 0; width: 22px; height: 2px; background: #1e293b; z-index: 1;
+  }
+  .wire-v {
+    position: absolute; right: -1px; top: 50%; height: 100%; width: 2px; background: #1e293b; z-index: 5;
+  }
+  .sym-label {
+    position: absolute; top: 3px; left: 0; right: 0; font-size: 10px; font-weight: bold;
+    color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 3;
+  }
+  .sym-sub {
+    position: absolute; bottom: 2px; left: 0; right: 0; font-size: 9px; color: #475569; z-index: 3;
+  }
+  .sym-box {
+    position: relative; z-index: 2; background: inherit; padding: 0 3px;
+    font-family: "Consolas", monospace; font-size: 13px; font-weight: bold; color: #0f172a;
+    line-height: 1;
+  }
+  .sym-box.func-box {
+    border: 1.5px solid #1e293b; background: #fff; font-size: 10px; padding: 3px 4px;
+    border-radius: 2px; max-width: 102px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* Sim ON Highlight (Mitsubishi Blue) */
+  .sim-on .wire-h, .sim-on .wire-h-left, .sim-on .wire-h-right, .sim-on .wire-v {
+    background: var(--sim-on-blue) !important; height: 3px;
+  }
+  .sim-on .wire-v { width: 3px; height: 100%; }
+  .sim-on-elem .sym-box {
+    background: var(--sim-on-blue) !important; color: #fff !important; border-color: #1d4ed8 !important;
+    border-radius: 2px; padding: 2px 4px;
+  }
+  .sim-on-elem .sym-label { color: #1d4ed8; }
+
+  /* Right Simulator Panel */
+  .sim-panel {
+    width: 280px; background: var(--bg-panel); border-left: 1px solid var(--border-color);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .sim-section {
+    padding: 8px; border-bottom: 1px solid var(--border-color); overflow-y: auto;
+  }
+  .sim-section h4 {
+    margin: 0 0 6px 0; font-size: 11px; color: var(--navy-dark);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .io-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  }
+  .io-btn {
+    padding: 5px 2px; font-size: 11px; font-weight: bold; text-align: center;
+    border: 1px solid #94a3b8; border-radius: 3px; background: #fff; cursor: pointer;
+  }
+  .io-btn:hover { border-color: var(--navy-mid); }
+  .io-btn.on { background: var(--sim-on-blue); color: #fff; border-color: #1d4ed8; }
+  .io-lamp {
+    padding: 5px 2px; font-size: 11px; font-weight: bold; text-align: center;
+    border: 1px solid #cbd5e1; border-radius: 3px; background: #e2e8f0; color: #475569;
+  }
+  .io-lamp.on { background: #ef4444; color: #fff; border-color: #b91c1c; }
+  .dev-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .dev-table th, .dev-table td {
+    border: 1px solid #cbd5e1; padding: 2px 5px; text-align: left;
+  }
+  .dev-table th { background: #e2e8f0; }
+
+  /* Settings Views */
+  .settings-card {
+    background: #fff; border: 1px solid var(--border-color); border-radius: 4px;
+    padding: 12px 16px; margin-bottom: 12px; max-width: 960px;
+  }
+  .settings-card h3 {
+    margin: 0 0 10px 0; font-size: 13px; color: var(--navy-dark);
+    border-bottom: 2px solid var(--navy-mid); padding-bottom: 4px;
+  }
+  table.spec-table {
+    width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px;
+  }
+  table.spec-table th, table.spec-table td {
+    border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left;
+  }
+  table.spec-table th { background: #edf2f8; color: var(--navy-dark); }
+  .badge-fixed { background: #e2e8f0; color: #475569; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; }
+  .badge-lock { background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; }
+  .badge-free { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; }
+
+  /* Status Bar */
+  .statusbar {
+    background: #dce3ec; border-top: 1px solid var(--border-color);
+    padding: 3px 10px; font-size: 11px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .status-items { display: flex; gap: 14px; align-items: center; }
+  .status-pill {
+    padding: 1px 8px; border-radius: 10px; font-weight: bold; font-size: 10px;
+  }
+  .pill-stop { background: #e2e8f0; color: #475569; }
+  .pill-run { background: #16a34a; color: #fff; }
+  .pill-unconv { background: #f59e0b; color: #fff; }
+
+  /* Modal */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45);
+    z-index: 100; align-items: center; justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: #fff; border: 1px solid var(--navy-dark); border-radius: 5px;
+    width: 420px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); overflow: hidden;
+  }
+  .modal-header {
+    background: var(--navy-dark); color: #fff; padding: 8px 12px; font-weight: bold;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-body { padding: 14px; }
+  .form-row { margin-bottom: 10px; }
+  .form-row label { display: block; font-weight: bold; margin-bottom: 3px; font-size: 11px; }
+  .form-row input, .form-row select {
+    width: 100%; padding: 6px 8px; border: 1px solid #94a3b8; border-radius: 3px; font-size: 12px;
+  }
+  .guide-box {
+    background: #edf2f8; border-left: 3px solid var(--navy-mid); padding: 8px;
+    font-size: 11px; color: #334155; margin-bottom: 10px; line-height: 1.5;
+  }
+  .modal-footer {
+    background: #f1f5f9; padding: 8px 12px; display: flex; justify-content: flex-end; gap: 6px;
+    border-top: 1px solid #cbd5e1;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>Gem_PLC <span class="ver">v0.03 (CH32V003 / CH32V006 三菱FX互換ラダーシーケンサ)</span></div>
+  <div style="font-size:11px; font-weight:normal;">WebSerial書込/モニタ対応予定 | 入力標準: 負論理(LOW=ON)</div>
+</div>
+
+<div class="toolbar">
+  <div class="tb-group">
+    <button class="tb-btn" onclick="saveProjectFile()" title="プロジェクトをJSONファイルへ保存">💾 保存</button>
+    <button class="tb-btn" onclick="triggerLoadProjectFile()" title="JSONファイルから読込">📂 読込</button>
+    <input type="file" id="fileLoadInput" accept=".json" style="display:none;" onchange="loadProjectFile(event)">
+  </div>
+  <div class="tb-group">
+    <label style="font-size:11px;font-weight:bold;">CPU:</label>
+    <select id="cpuSelect" class="tb-select" onchange="changeCpu()">
+      <option value="CH32V003">CH32V003 (TSSOP20)</option>
+      <option value="CH32V006">CH32V006 (TSSOP20)</option>
+    </select>
+  </div>
+  <div class="tb-group">
+    <button class="tb-btn" onclick="openCmdModal('no')" title="a接点 (F5)">─┤ ├─ <span class="key-hint">F5</span></button>
+    <button class="tb-btn" onclick="openCmdModal('nc')" title="b接点 (F6)">─┤/├─ <span class="key-hint">F6</span></button>
+    <button class="tb-btn" onclick="openCmdModal('p_up')" title="立ち上がりパルス (Shift+F5)">─┤↑├─ <span class="key-hint">S+F5</span></button>
+    <button class="tb-btn" onclick="openCmdModal('p_dn')" title="立ち下がりパルス (Shift+F6)">─┤↓├─ <span class="key-hint">S+F6</span></button>
+    <button class="tb-btn" onclick="openCmdModal('out')" title="コイル/タイマー/カウンタ (F7)">─( )─ <span class="key-hint">F7</span></button>
+    <button class="tb-btn" onclick="openCmdModal('app')" title="応用命令: SET/RST/PLS/MOV/比較/加減算 (F8)">[応用] <span class="key-hint">F8</span></button>
+  </div>
+  <div class="tb-group">
+    <button class="tb-btn" onclick="insertHLine()" title="横線 (F9)">─── <span class="key-hint">F9</span></button>
+    <button class="tb-btn" onclick="toggleVLine()" title="縦線分岐 (Shift+F9)">│分岐 <span class="key-hint">S+F9</span></button>
+    <button class="tb-btn danger" onclick="deleteCell()" title="削除 (Del)">削除</button>
+    <button class="tb-btn" onclick="addRow()">+行追加</button>
+  </div>
+  <div class="tb-group">
+    <button class="tb-btn primary" onclick="convertLadder()">変換 <span class="key-hint" style="color:#1e293b;">F4</span></button>
+    <button id="btnSimToggle" class="tb-btn" onclick="toggleSim()">▶ シミュ開始</button>
+  </div>
+  <div class="tb-group">
+    <label style="font-size:11px;font-weight:bold;">サンプル:</label>
+    <select id="sampleSelect" class="tb-select" onchange="loadSampleByKey(this.value)">
+      <option value="s1">① 自己保持＋点滅タイマー</option>
+      <option value="s2">② パルス(PLS)＋カウンタ</option>
+      <option value="s3">③ MOVでタイマー時間切替</option>
+      <option value="s4">④ 加減算(+ / -)＋比較</option>
+      <option value="s5">⑤ エンコーダ(C251)位置判定</option>
+    </select>
+    <button class="tb-btn" onclick="clearLadder()">全クリア</button>
+  </div>
+</div>
+
+<div class="main-container">
+  <!-- Left Project Tree -->
+  <div class="sidebar">
+    <div class="sidebar-title">プロジェクトツリー (Gem_PLC)</div>
+    <ul class="tree-list">
+      <li class="tree-item active" id="nav-ladder" onclick="switchView('ladder')">📐 メインラダー</li>
+      <li class="tree-item" id="nav-cpu" onclick="switchView('cpu')">⚙️ CPU / TSSOP20ピン設定</li>
+      <li class="tree-item" id="nav-ext" onclick="switchView('ext')">🔌 拡張子機設定 (I2C)</li>
+      <li class="tree-item tree-sub" onclick="switchView('ext')">├ 100〜400番台 (汎用I/O)</li>
+      <li class="tree-item tree-sub" onclick="switchView('ext')">└ 700番台 (エンコーダ C251)</li>
+    </ul>
+    <div class="sidebar-title" style="margin-top:auto;">特殊リレー (三菱FX互換)</div>
+    <div style="padding:8px; font-size:10px; line-height:1.6; color:#334155;">
+      <b>M8000</b>: RUN常時ON<br>
+      <b>M8002</b>: 起動時1スキャンON<br>
+      <b>M8011</b>: 10ms クロック<br>
+      <b>M8012</b>: 100ms クロック<br>
+      <b>M8013</b>: 1秒 クロック<br>
+      <b>M8014</b>: 1分 クロック
+    </div>
+  </div>
+
+  <!-- Center Workspace -->
+  <div class="workspace">
+    <!-- View 1: Ladder Editor -->
+    <div id="view-ladder" class="view-pane active">
+      <div id="sampleBanner" class="sample-banner"></div>
+      <div id="ladderWrap" class="ladder-wrap">
+        <table id="ladderTable" class="ladder-table"></table>
+      </div>
+    </div>
+
+    <!-- View 2: CPU & TSSOP20 Pin Config -->
+    <div id="view-cpu" class="view-pane">
+      <div class="settings-card">
+        <h3>親機 CPU・クロック・I2C基本設定</h3>
+        <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:center;">
+          <div>
+            <label><b>クロック設定：</b></label>
+            <select id="clockSelect" onchange="renderPinTable()">
+              <option value="HSI">内部クロック (HSI) - PA1/PA2を自由I/O利用可</option>
+              <option value="HSE">外部クロック (HSE 水晶) - PA1/PA2を自動ロック</option>
+            </select>
+          </div>
+          <div>
+            <label><input type="checkbox" id="i2cEnable" checked onchange="renderPinTable()"> <b>I2C拡張バスを使用 (PC1:SDA / PC2:SCL をロック)</b></label>
+          </div>
+        </div>
+        <p style="font-size:11px; color:#475569; margin:8px 0 0 0;">
+          ※ 入力(X)標準仕様：<b>負論理（内蔵プルアップ有効・LOWでON）</b> / 電源・シリアル・SWIO・リセットは安全のため固定。
+        </p>
+      </div>
+
+      <div class="settings-card">
+        <h3>TSSOP20 標準ピン割当（CH32V003 / CH32V006 共通配列）</h3>
+        <table class="spec-table" id="pinTable"></table>
+      </div>
+    </div>
+
+    <!-- View 3: Extension Slaves -->
+    <div id="view-ext" class="view-pane">
+      <div class="settings-card">
+        <h3>CH32V 拡張子機設定（I2C接続・アドレス固定書込方式）</h3>
+        <p style="font-size:11px; color:#475569; margin-top:0;">
+          子機にもCH32V003/006を使用。各子機の入出力(X/Y)方向は起動時に親機から自動設定されます。
+        </p>
+        <table class="spec-table" id="extTable"></table>
+      </div>
+      <div class="settings-card">
+        <h3>700番台 専用機能子機（エンコーダー入力：三菱FX互換 C251〜C254）</h3>
+        <label style="display:flex; align-items:center; gap:8px; font-weight:bold;">
+          <input type="checkbox" id="encEnable" checked onchange="rebuildSimIO()">
+          700番台 エンコーダー子機（I2C: 0x20）を有効化する（現在値を C251〜C254 へ自動割当）
+        </label>
+        <p style="font-size:11px; color:#475569; margin:6px 0 0 0;">
+          ラダー上では <code>RST C251</code> でゼロリセット、比較命令（例: <code>&gt; C251 K10</code>）で現在値を直接参照できます。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Simulator Panel -->
+  <div class="sim-panel">
+    <div class="sidebar-title">簡易シミュレータ・モニタ</div>
+    <div class="sim-section">
+      <h4>入力スイッチ (X) <span style="font-weight:normal;color:#64748b;">押下でON/OFF</span></h4>
+      <div id="simInputs" class="io-grid"></div>
+    </div>
+    <div class="sim-section">
+      <h4>出力ランプ (Y)</h4>
+      <div id="simOutputs" class="io-grid"></div>
+    </div>
+    <div class="sim-section" id="simEncSection">
+      <h4>エンコーダ模擬 (C251)</h4>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button class="tb-btn" onmousedown="stepEncoder(-1)">-1</button>
+        <button class="tb-btn" onmousedown="stepEncoder(-10)">-10</button>
+        <span id="encValDisplay" style="flex:1; text-align:center; font-weight:bold; font-size:14px; font-family:Consolas;">0</span>
+        <button class="tb-btn" onmousedown="stepEncoder(10)">+10</button>
+        <button class="tb-btn" onmousedown="stepEncoder(1)">+1</button>
+      </div>
+    </div>
+    <div class="sim-section" style="flex:1;">
+      <h4>デバイス現在値モニタ (M / T / C / D)</h4>
+      <table class="dev-table">
+        <thead><tr><th>デバイス</th><th>状態 / 現在値</th></tr></thead>
+        <tbody id="simMonitorBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="statusbar">
+  <div class="status-items">
+    <span>CPU: <b id="stCpu">CH32V003</b></span>
+    <span>クロック: <b id="stClock">内部(HSI)</b></span>
+    <span>ステップ数: <b id="stSteps">0</b> / <span id="stMaxSteps">950</span></span>
+    <span>カーソル: <b id="stCursor">R0 C0</b></span>
+  </div>
+  <div class="status-items">
+    <span id="stConvert" class="status-pill pill-unconv">未変換 (F4で変換)</span>
+    <span id="stRun" class="status-pill pill-stop">STOP</span>
+  </div>
+</div>
+
+<!-- Command Input Modal -->
+<div id="cmdModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span id="modalTitle">命令入力</span>
+      <button onclick="closeModal()" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:bold;">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="guide-box" id="modalGuide">ガイド</div>
+      <div class="form-row" id="rowSubType" style="display:none;">
+        <label>命令の種類を選択</label>
+        <select id="inpSubType" onchange="updateModalFields()"></select>
+      </div>
+      <div class="form-row" id="rowArg1">
+        <label id="lblArg1">デバイス番号</label>
+        <input type="text" id="inpArg1" placeholder="例: X0, M0, M8013, T0">
+      </div>
+      <div class="form-row" id="rowArg2" style="display:none;">
+        <label id="lblArg2">設定値 / 転送先</label>
+        <input type="text" id="inpArg2" placeholder="例: K10, D0">
+      </div>
+      <div class="form-row" id="rowArg3" style="display:none;">
+        <label id="lblArg3">格納先デバイス</label>
+        <input type="text" id="inpArg3" placeholder="例: D2">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="tb-btn" onclick="closeModal()">キャンセル (Esc)</button>
+      <button class="tb-btn primary" onclick="applyModal()">OK (Enter)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// Gem_PLC v0.03 Core Logic
+// ============================================================================
+const COLS = 11; // 0..9: Contacts/Compare/Lines, 10: Output Coil/Func
+let ROWS = 18;
+let grid = [];
+let selR = 0, selC = 0;
+let isConverted = false;
+let isSimRunning = false;
+let simTimerId = null;
+let currentModalMode = '';
+
+const CPU_SPECS = {
+  CH32V003: { maxSteps: 950, t100Max: 23, tMax: 31, cMax: 31, mMax: 255, dMax: 127 },
+  CH32V006: { maxSteps: 4500, t100Max: 95, tMax: 127, cMax: 127, mMax: 1023, dMax: 511 }
+};
+
+// TSSOP20 Pin Definitions
+const TSSOP20_PINS = [
+  { pin: 1,  name: 'PD4', role: 'free', assign: 'X0' },
+  { pin: 2,  name: 'PD5', role: 'fixed', desc: 'シリアル TX (書込・モニタ専用)' },
+  { pin: 3,  name: 'PD6', role: 'fixed', desc: 'シリアル RX (書込・モニタ専用)' },
+  { pin: 4,  name: 'PD7', role: 'fixed', desc: 'NRST (ハードウェアリセット固定)' },
+  { pin: 5,  name: 'PA1', role: 'clock', assign: 'X6' },
+  { pin: 6,  name: 'PA2', role: 'clock', assign: 'X7' },
+  { pin: 7,  name: 'VSS', role: 'fixed', desc: '電源 GND (固定)' },
+  { pin: 8,  name: 'PD0', role: 'free', assign: 'X1' },
+  { pin: 9,  name: 'VDD', role: 'fixed', desc: '電源 +3.3V / +5V (固定)' },
+  { pin: 10, name: 'PC0', role: 'free', assign: 'X2' },
+  { pin: 11, name: 'PC1', role: 'i2c',  assign: 'Y4', i2cDesc: 'I2C SDA (拡張子機バス)' },
+  { pin: 12, name: 'PC2', role: 'i2c',  assign: 'Y5', i2cDesc: 'I2C SCL (拡張子機バス)' },
+  { pin: 13, name: 'PC3', role: 'free', assign: 'X3' },
+  { pin: 14, name: 'PC4', role: 'free', assign: 'Y0' },
+  { pin: 15, name: 'PC5', role: 'free', assign: 'Y1' },
+  { pin: 16, name: 'PC6', role: 'free', assign: 'Y2' },
+  { pin: 17, name: 'PC7', role: 'free', assign: 'Y3' },
+  { pin: 18, name: 'PD1', role: 'fixed', desc: 'SWIO (初回ブート書込専用固定)' },
+  { pin: 19, name: 'PD2', role: 'free', assign: 'X4' },
+  { pin: 20, name: 'PD3', role: 'free', assign: 'X5' }
+];
+
+// Extension Slaves
+const EXT_SLAVES = [
+  { band: 100, addr: '0x10', name: '汎用拡張I/O 1号機', enabled: true,  inCount: 8, outCount: 6 },
+  { band: 200, addr: '0x11', name: '汎用拡張I/O 2号機', enabled: false, inCount: 8, outCount: 6 },
+  { band: 300, addr: '0x12', name: '汎用拡張I/O 3号機', enabled: false, inCount: 8, outCount: 6 },
+  { band: 400, addr: '0x13', name: '汎用拡張I/O 4号機', enabled: false, inCount: 8, outCount: 6 }
+];
+
+// Simulator State
+let plc = {
+  X: {}, Y: {}, M: {},
+  T: {}, // { val: 0, accMs: 0, done: false }
+  C: {}, // { val: 0, done: false, prevIn: false }
+  D: {},
+  prevContact: {}, // For LDP/LDF
+  prevPulseOut: {}, // For PLS/PLF
+  firstScan: true,
+  simStartTime: 0,
+  lastTickTime: 0,
+  nodePower: [],
+  cellConduct: []
+};
+
+function makeEmptyCell() {
+  return { type: 'empty', arg1: '', arg2: '', arg3: '', vline: false };
+}
+
+function initGrid(rows) {
+  grid = [];
+  for (let r = 0; r < rows; r++) {
+    const row = [];
+    for (let c = 0; c < COLS; c++) row.push(makeEmptyCell());
+    grid.push(row);
+  }
+}
+
+// ============================================================================
+// Project Save / Load (JSON)
+// ============================================================================
+function saveProjectFile() {
+  const data = {
+    app: 'Gem_PLC',
+    version: '0.03',
+    savedAt: new Date().toISOString(),
+    cpu: document.getElementById('cpuSelect').value,
+    clock: document.getElementById('clockSelect').value,
+    i2cEnable: document.getElementById('i2cEnable').checked,
+    encEnable: document.getElementById('encEnable').checked,
+    pins: TSSOP20_PINS.map(p => ({ pin: p.pin, assign: p.assign || '' })),
+    extSlaves: EXT_SLAVES.map(s => ({ band: s.band, enabled: s.enabled, inCount: s.inCount, outCount: s.outCount })),
+    rows: ROWS,
+    grid: grid
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Gem_PLC_project.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function triggerLoadProjectFile() {
+  const inp = document.getElementById('fileLoadInput');
+  inp.value = '';
+  inp.click();
+}
+
+function loadProjectFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.app !== 'Gem_PLC' || !Array.isArray(data.grid)) {
+        alert('Gem_PLCの有効なプロジェクトファイルではありません。');
+        return;
+      }
+      if (data.cpu && CPU_SPECS[data.cpu]) {
+        document.getElementById('cpuSelect').value = data.cpu;
+        document.getElementById('stCpu').textContent = data.cpu;
+        document.getElementById('stMaxSteps').textContent = CPU_SPECS[data.cpu].maxSteps;
+      }
+      if (data.clock) document.getElementById('clockSelect').value = data.clock;
+      if (typeof data.i2cEnable === 'boolean') document.getElementById('i2cEnable').checked = data.i2cEnable;
+      if (typeof data.encEnable === 'boolean') document.getElementById('encEnable').checked = data.encEnable;
+
+      if (Array.isArray(data.pins)) {
+        data.pins.forEach(savedP => {
+          const target = TSSOP20_PINS.find(p => p.pin === savedP.pin);
+          if (target && savedP.assign) target.assign = savedP.assign;
+        });
+      }
+      if (Array.isArray(data.extSlaves)) {
+        data.extSlaves.forEach(savedS => {
+          const target = EXT_SLAVES.find(s => s.band === savedS.band);
+          if (target) {
+            target.enabled = !!savedS.enabled;
+            target.inCount = savedS.inCount ?? target.inCount;
+            target.outCount = savedS.outCount ?? target.outCount;
+          }
+        });
+      }
+
+      ROWS = data.rows || data.grid.length;
+      grid = data.grid;
+      selR = 0; selC = 0;
+      document.getElementById('sampleBanner').innerHTML = `<b>📂 ファイル読込済：</b> ${file.name}`;
+      renderPinTable();
+      renderExtTable();
+      rebuildSimIO();
+      markUnconverted();
+    } catch (err) {
+      alert('ファイルの読み込みに失敗しました：' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ============================================================================
+// UI View Switching & Settings Rendering
+// ============================================================================
+function switchView(name) {
+  document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tree-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  const nav = document.getElementById('nav-' + name);
+  if (nav) nav.classList.add('active');
+  if (name === 'cpu') renderPinTable();
+  if (name === 'ext') renderExtTable();
+}
+
+function changeCpu() {
+  const cpu = document.getElementById('cpuSelect').value;
+  document.getElementById('stCpu').textContent = cpu;
+  document.getElementById('stMaxSteps').textContent = CPU_SPECS[cpu].maxSteps;
+  markUnconverted();
+}
+
+function renderPinTable() {
+  const clk = document.getElementById('clockSelect').value;
+  const useI2c = document.getElementById('i2cEnable').checked;
+  document.getElementById('stClock').textContent = clk === 'HSI' ? '内部(HSI)' : '外部(HSE)';
+
+  const tbl = document.getElementById('pinTable');
+  let html = '<thead><tr><th style="width:55px;">Pin</th><th style="width:70px;">ポート</th><th style="width:90px;">区分</th><th>割当 / 機能</th></tr></thead><tbody>';
+  TSSOP20_PINS.forEach((p, idx) => {
+    let badge = '', control = '';
+    if (p.role === 'fixed') {
+      badge = '<span class="badge-fixed">固定</span>';
+      control = p.desc;
+    } else if (p.role === 'clock' && clk === 'HSE') {
+      badge = '<span class="badge-lock">自動ロック</span>';
+      control = '外部水晶振動子 (HSE OSCIN/OSCOUT)';
+    } else if (p.role === 'i2c' && useI2c) {
+      badge = '<span class="badge-lock">自動ロック</span>';
+      control = p.i2cDesc;
+    } else {
+      badge = '<span class="badge-free">自由I/O</span>';
+      control = `<select onchange="TSSOP20_PINS[${idx}].assign=this.value; rebuildSimIO();">
+        ${['未使用','X0','X1','X2','X3','X4','X5','X6','X7','Y0','Y1','Y2','Y3','Y4','Y5','Y6','Y7'].map(opt =>
+          `<option value="${opt}" ${p.assign===opt?'selected':''}>${opt}${opt.startsWith('X')?' (入力:負論理)':opt.startsWith('Y')?' (出力)':''}</option>`
+        ).join('')}
+      </select>`;
+    }
+    html += `<tr><td style="text-align:center;">${p.pin}</td><td><b>${p.name}</b></td><td>${badge}</td><td>${control}</td></tr>`;
+  });
+  html += '</tbody>';
+  tbl.innerHTML = html;
+  rebuildSimIO();
+}
+
+function renderExtTable() {
+  const tbl = document.getElementById('extTable');
+  let html = '<thead><tr><th>有効</th><th>番台</th><th>I2Cアドレス</th><th>ユニット名</th><th>入力点数 (X)</th><th>出力点数 (Y)</th><th>割当範囲</th></tr></thead><tbody>';
+  EXT_SLAVES.forEach((s, i) => {
+    html += `<tr>
+      <td style="text-align:center;"><input type="checkbox" ${s.enabled?'checked':''} onchange="EXT_SLAVES[${i}].enabled=this.checked; renderExtTable(); rebuildSimIO();"></td>
+      <td><b>${s.band}番台</b></td>
+      <td><code>${s.addr}</code></td>
+      <td>${s.name}</td>
+      <td><input type="number" min="0" max="14" value="${s.inCount}" style="width:55px;" onchange="updateExtIO(${i}, 'in', this.value)"></td>
+      <td><input type="number" min="0" max="14" value="${s.outCount}" style="width:55px;" onchange="updateExtIO(${i}, 'out', this.value)"></td>
+      <td>X${s.band}〜X${s.band+Math.max(0,s.inCount-1)} / Y${s.band}〜Y${s.band+Math.max(0,s.outCount-1)}</td>
+    </tr>`;
+  });
+  html += '</tbody>';
+  tbl.innerHTML = html;
+}
+
+function updateExtIO(idx, type, val) {
+  let v = Math.max(0, Math.min(14, parseInt(val) || 0));
+  if (type === 'in') {
+    EXT_SLAVES[idx].inCount = v;
+    if (EXT_SLAVES[idx].inCount + EXT_SLAVES[idx].outCount > 14) EXT_SLAVES[idx].outCount = 14 - v;
+  } else {
+    EXT_SLAVES[idx].outCount = v;
+    if (EXT_SLAVES[idx].inCount + EXT_SLAVES[idx].outCount > 14) EXT_SLAVES[idx].inCount = 14 - v;
+  }
+  renderExtTable();
+  rebuildSimIO();
+}
+
+// ============================================================================
+// Ladder Grid Rendering & Editing
+// ============================================================================
+function renderLadder() {
+  const wrap = document.getElementById('ladderWrap');
+  wrap.className = 'ladder-wrap' + (isConverted ? ' converted' : '');
+
+  const tbl = document.getElementById('ladderTable');
+  let html = '';
+  for (let r = 0; r < ROWS; r++) {
+    html += `<tr><td class="row-num">${r}</td>`;
+    for (let c = 0; c < COLS; c++) {
+      const cell = grid[r][c];
+      const isSel = (r === selR && c === selC);
+      const isOutCol = (c === COLS - 1);
+      const powerIn = isSimRunning && plc.nodePower[r] && plc.nodePower[r][c];
+      const powerOut = isSimRunning && plc.nodePower[r] && plc.nodePower[r][c + 1];
+      const elemOn = isSimRunning && plc.cellConduct[r] && plc.cellConduct[r][c];
+
+      let cls = isOutCol ? 'col-out' : '';
+      if (isSel) cls += ' selected';
+      if (powerIn && (cell.type === 'hline' || elemOn)) cls += ' sim-on';
+      if (elemOn) cls += ' sim-on-elem';
+
+      let inner = '';
+      if (cell.type === 'hline') {
+        inner = `<div class="wire-h"></div>`;
+      } else if (cell.type === 'no') {
+        inner = `<div class="wire-h-left"></div><div class="wire-h-right"></div><div class="sym-label">${cell.arg1}</div><div class="sym-box">┤ ├</div>`;
+      } else if (cell.type === 'nc') {
+        inner = `<div class="wire-h-left"></div><div class="wire-h-right"></div><div class="sym-label">${cell.arg1}</div><div class="sym-box">┤/├</div>`;
+      } else if (cell.type === 'p_up') {
+        inner = `<div class="wire-h-left"></div><div class="wire-h-right"></div><div class="sym-label">${cell.arg1}</div><div class="sym-box">┤↑├</div>`;
+      } else if (cell.type === 'p_dn') {
+        inner = `<div class="wire-h-left"></div><div class="wire-h-right"></div><div class="sym-label">${cell.arg1}</div><div class="sym-box">┤↓├</div>`;
+      } else if (cell.type === 'cmp') {
+        inner = `<div class="wire-h"></div><div class="sym-box func-box">${cell.arg1} ${cell.arg2} ${cell.arg3}</div>`;
+      } else if (cell.type === 'out') {
+        inner = `<div class="wire-h"></div><div class="sym-label">${cell.arg1}</div><div class="sym-box">( )</div>`;
+      } else if (cell.type === 'timer' || cell.type === 'counter') {
+        const curVal = isSimRunning ? (cell.type === 'timer' ? (plc.T[cell.arg1]?.val ?? 0) : (plc.C[cell.arg1]?.val ?? 0)) : '';
+        inner = `<div class="wire-h"></div><div class="sym-label">${cell.arg1} ${cell.arg2}</div><div class="sym-box">( ${cell.type==='timer'?'T':'C'} )</div>${isSimRunning?`<div class="sym-sub">現在:${curVal}</div>`:''}`;
+      } else if (['set','rst','pls','plf','mov','add','sub'].includes(cell.type)) {
+        const opMap = { set:'SET', rst:'RST', pls:'PLS', plf:'PLF', mov:'MOV', add:'+', sub:'-' };
+        const txt = [opMap[cell.type], cell.arg1, cell.arg2, cell.arg3].filter(Boolean).join(' ');
+        inner = `<div class="wire-h"></div><div class="sym-box func-box">${txt}</div>`;
+      }
+
+      if (cell.vline && !isOutCol) {
+        const vOn = isSimRunning && powerOut;
+        inner += `<div class="wire-v" style="${vOn?'background:#1e70ff;width:3px;':''}"></div>`;
+      }
+
+      html += `<td class="${cls}" onclick="selectCell(${r},${c})" ondblclick="editCurrentCell()">
+        <div class="cell-inner">${inner}</div>
+      </td>`;
+    }
+    html += '</tr>';
+  }
+  tbl.innerHTML = html;
+  document.getElementById('stCursor').textContent = `R${selR} C${selC}`;
+  updateStepCount();
+}
+
+function selectCell(r, c) {
+  selR = Math.max(0, Math.min(ROWS - 1, r));
+  selC = Math.max(0, Math.min(COLS - 1, c));
+  renderLadder();
+}
+
+function markUnconverted() {
+  if (isSimRunning) toggleSim();
+  isConverted = false;
+  const st = document.getElementById('stConvert');
+  st.textContent = '未変換 (F4で変換)';
+  st.className = 'status-pill pill-unconv';
+  renderLadder();
+}
+
+function updateStepCount() {
+  let steps = 0;
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const t = grid[r][c].type;
+      if (t !== 'empty' && t !== 'hline') {
+        steps += (['mov','add','sub','cmp'].includes(t) ? 3 : (['timer','counter'].includes(t) ? 2 : 1));
+      }
+    }
+  }
+  document.getElementById('stSteps').textContent = steps;
+}
+
+function insertHLine() {
+  if (selC === COLS - 1) return;
+  grid[selR][selC].type = 'hline';
+  grid[selR][selC].arg1 = ''; grid[selR][selC].arg2 = ''; grid[selR][selC].arg3 = '';
+  if (selC < COLS - 2) selC++;
+  markUnconverted();
+}
+
+function toggleVLine() {
+  if (selC === COLS - 1 || selR >= ROWS - 1) return;
+  grid[selR][selC].vline = !grid[selR][selC].vline;
+  markUnconverted();
+}
+
+function deleteCell() {
+  grid[selR][selC] = makeEmptyCell();
+  markUnconverted();
+}
+
+function addRow() {
+  const row = [];
+  for (let c = 0; c < COLS; c++) row.push(makeEmptyCell());
+  grid.push(row);
+  ROWS++;
+  markUnconverted();
+}
+
+function clearLadder() {
+  if (!confirm('ラダー図をすべてクリアしますか？')) return;
+  initGrid(18);
+  ROWS = 18; selR = 0; selC = 0;
+  document.getElementById('sampleBanner').innerHTML = '<b>新規回路：</b> F5〜F9キーまたは上部の命令ボタンから自由に組めます。';
+  markUnconverted();
+}
+
+// ============================================================================
+// Command Input Modal (with Novice Guide)
+// ============================================================================
+function openCmdModal(mode) {
+  currentModalMode = mode;
+  const modal = document.getElementById('cmdModal');
+  const title = document.getElementById('modalTitle');
+  const guide = document.getElementById('modalGuide');
+  const rowSub = document.getElementById('rowSubType');
+  const subSel = document.getElementById('inpSubType');
+
+  document.getElementById('inpArg1').value = '';
+  document.getElementById('inpArg2').value = '';
+  document.getElementById('inpArg3').value = '';
+  rowSub.style.display = 'none';
+
+  if (['no','nc','p_up','p_dn'].includes(mode)) {
+    if (selC === COLS - 1) selC = 0;
+    const names = { no:'a接点 (F5)', nc:'b接点 (F6)', p_up:'立ち上がりパルス接点 (Shift+F5)', p_dn:'立ち下がりパルス接点 (Shift+F6)' };
+    title.textContent = names[mode];
+    guide.innerHTML = '接点に使うデバイスを入力してください。<br>例：<b>X0</b>（入力）、<b>X100</b>（拡張入力）、<b>M0</b>（内部リレー）、<b>M8013</b>（1秒クロック）、<b>T0</b>、<b>C0</b>';
+    setupArgs('デバイス番号', true, '', false, '', false);
+  } else if (mode === 'out') {
+    selC = COLS - 1;
+    title.textContent = '出力・タイマー・カウンタ (F7)';
+    rowSub.style.display = 'block';
+    subSel.innerHTML = `
+      <option value="out">通常コイル (OUT Y / M)</option>
+      <option value="timer">タイマー (T0〜T23: 100ms / T24〜: 10ms)</option>
+      <option value="counter">カウンタ (C0〜C31)</option>
+    `;
+    updateModalFields();
+  } else if (mode === 'app') {
+    title.textContent = '応用命令・数値命令 (F8)';
+    rowSub.style.display = 'block';
+    subSel.innerHTML = `
+      <option value="set">SET（出力をONに保持）</option>
+      <option value="rst">RST（出力OFF / タイマー・カウンタ・C251リセット）</option>
+      <option value="pls">PLS（立ち上がり1スキャンパルス出力）</option>
+      <option value="plf">PLF（立ち下がり1スキャンパルス出力）</option>
+      <option value="mov">MOV（数値転送：元の値を先へコピー）</option>
+      <option value="cmp">比較接点（= / > / < で数値を比べる）</option>
+      <option value="add">+ 加算（数値A + 数値B → 格納先）</option>
+      <option value="sub">- 減算（数値A - 数値B → 格納先）</option>
+    `;
+    updateModalFields();
+  }
+
+  modal.classList.add('show');
+  setTimeout(() => document.getElementById('inpArg1').focus(), 30);
+}
+
+function setupArgs(l1, s1, l2, s2, l3, s3) {
+  document.getElementById('lblArg1').textContent = l1;
+  document.getElementById('rowArg1').style.display = s1 ? 'block' : 'none';
+  document.getElementById('lblArg2').textContent = l2;
+  document.getElementById('rowArg2').style.display = s2 ? 'block' : 'none';
+  document.getElementById('lblArg3').textContent = l3;
+  document.getElementById('rowArg3').style.display = s3 ? 'block' : 'none';
+}
+
+function updateModalFields() {
+  const sub = document.getElementById('inpSubType').value;
+  const guide = document.getElementById('modalGuide');
+  if (sub === 'out') {
+    guide.innerHTML = '条件ONの間だけ出力をONにします。例：<b>Y0</b>、<b>Y100</b>、<b>M0</b>';
+    setupArgs('出力先デバイス (Y / M)', true, '', false, '', false);
+  } else if (sub === 'timer') {
+    guide.innerHTML = 'オンディレイタイマー。設定値は <b>K</b> を付けて入力（100msタイマーで <b>K10</b> = 1.0秒）。<b>D0</b> 等のレジスタ指定も可能。';
+    setupArgs('タイマー番号 (例: T0)', true, '設定時間 (例: K10 または D0)', true, '', false);
+  } else if (sub === 'counter') {
+    guide.innerHTML = '入力の立ち上がり回数を数えます。例：<b>C0</b>、設定回数 <b>K5</b>（5回でON）。';
+    setupArgs('カウンタ番号 (例: C0)', true, '設定回数 (例: K5 または D0)', true, '', false);
+  } else if (sub === 'set') {
+    guide.innerHTML = '一度ONにすると、RST命令が来るまでONを保持します。例：<b>Y0</b>、<b>M10</b>';
+    setupArgs('セット対象 (Y / M)', true, '', false, '', false);
+  } else if (sub === 'rst') {
+    guide.innerHTML = 'SETした出力をOFFにするか、T / C / エンコーダ(C251)の現在値を0に戻します。';
+    setupArgs('リセット対象 (Y / M / T / C / C251)', true, '', false, '', false);
+  } else if (sub === 'pls' || sub === 'plf') {
+    guide.innerHTML = sub==='pls' ? '入力がOFF→ONになった瞬間だけ1スキャンONにします。例：<b>M0</b>' : '入力がON→OFFになった瞬間だけ1スキャンONにします。例：<b>M0</b>';
+    setupArgs('出力先デバイス (Y / M)', true, '', false, '', false);
+  } else if (sub === 'mov') {
+    guide.innerHTML = '【数値コピー】「転送元」の数値を「転送先」へ入れます。<br>例：<b>K100</b> を <b>D0</b> に入れる（または <b>C251</b> を <b>D0</b> へ）。';
+    setupArgs('転送元（例: K100, D0, C251）', true, '転送先（例: D0）', true, '', false);
+  } else if (sub === 'cmp') {
+    guide.innerHTML = '【比較接点】2つの数値を比べて条件に合うと導通します。<br>例：演算子 <b>></b>、左辺 <b>C251</b>、右辺 <b>K10</b>（エンコーダが10を超えたらON）。';
+    setupArgs('演算子（ = または > または < ）', true, '比べる値1（例: D0, C251）', true, '比べる値2（例: K10, D1）', true);
+    document.getElementById('inpArg1').value = '>';
+  } else if (sub === 'add' || sub === 'sub') {
+    guide.innerHTML = sub==='add' ? '【足し算】値1 + 値2 の結果を格納先に入れます。例：<b>D0</b> + <b>K1</b> → <b>D0</b>' : '【引き算】値1 - 値2 の結果を格納先に入れます。例：<b>D0</b> - <b>K1</b> → <b>D0</b>';
+    setupArgs('値1（例: D0）', true, '値2（例: K1, D1）', true, '結果の格納先（例: D0, D2）', true);
+  }
+}
+
+function applyModal() {
+  const a1 = document.getElementById('inpArg1').value.trim().toUpperCase();
+  const a2 = document.getElementById('inpArg2').value.trim().toUpperCase();
+  const a3 = document.getElementById('inpArg3').value.trim().toUpperCase();
+  if (!a1) { alert('入力値が空です。'); return; }
+
+  let type = currentModalMode;
+  if (currentModalMode === 'out' || currentModalMode === 'app') {
+    type = document.getElementById('inpSubType').value;
+  }
+
+  let targetC = selC;
+  if (['out','timer','counter','set','rst','pls','plf','mov','add','sub'].includes(type)) {
+    targetC = COLS - 1;
+    // Auto-fill horizontal lines from last element to output column if empty
+    for (let c = 0; c < COLS - 1; c++) {
+      if (grid[selR][c].type === 'empty') {
+        const hasLeft = (c === 0) || grid[selR].slice(0, c).some(x => x.type !== 'empty');
+        if (hasLeft) grid[selR][c].type = 'hline';
+      }
+    }
+  } else if (type === 'cmp' && targetC === COLS - 1) {
+    targetC = 0;
+  }
+
+  grid[selR][targetC].type = type;
+  grid[selR][targetC].arg1 = a1;
+  grid[selR][targetC].arg2 = a2;
+  grid[selR][targetC].arg3 = a3;
+
+  closeModal();
+  if (targetC < COLS - 1) selC = targetC + 1;
+  else if (selR < ROWS - 1) { selR++; selC = 0; }
+  markUnconverted();
+}
+
+function closeModal() {
+  document.getElementById('cmdModal').classList.remove('show');
+}
+
+function editCurrentCell() {
+  const cell = grid[selR][selC];
+  if (cell.type === 'empty' || cell.type === 'hline') {
+    openCmdModal(selC === COLS - 1 ? 'out' : 'no');
+  } else if (['no','nc','p_up','p_dn'].includes(cell.type)) {
+    openCmdModal(cell.type);
+    document.getElementById('inpArg1').value = cell.arg1;
+  } else if (['out','timer','counter'].includes(cell.type)) {
+    openCmdModal('out');
+    document.getElementById('inpSubType').value = cell.type;
+    updateModalFields();
+    document.getElementById('inpArg1').value = cell.arg1;
+    document.getElementById('inpArg2').value = cell.arg2;
+  } else {
+    openCmdModal('app');
+    document.getElementById('inpSubType').value = cell.type;
+    updateModalFields();
+    document.getElementById('inpArg1').value = cell.arg1;
+    document.getElementById('inpArg2').value = cell.arg2;
+    document.getElementById('inpArg3').value = cell.arg3;
+  }
+}
+
+// ============================================================================
+// Convert (F4) & Ladder Execution Engine (Simulator)
+// ============================================================================
+function convertLadder() {
+  isConverted = true;
+  const st = document.getElementById('stConvert');
+  st.textContent = '変換済 (OK)';
+  st.className = 'status-pill pill-run';
+  renderLadder();
+}
+
+function resetPlcState() {
+  plc.Y = {}; plc.M = {}; plc.T = {}; plc.C = { C251: { val: 0, done: false, prevIn: false } }; plc.D = {};
+  plc.prevContact = {}; plc.prevPulseOut = {};
+  plc.firstScan = true;
+  plc.simStartTime = performance.now();
+  plc.lastTickTime = plc.simStartTime;
+}
+
+function toggleSim() {
+  if (!isSimRunning) {
+    if (!isConverted) convertLadder();
+    resetPlcState();
+    isSimRunning = true;
+    document.getElementById('btnSimToggle').textContent = '■ シミュ停止';
+    document.getElementById('btnSimToggle').classList.add('sim-active');
+    const stRun = document.getElementById('stRun');
+    stRun.textContent = 'RUN (モニタ中)';
+    stRun.className = 'status-pill pill-run';
+    simTimerId = setInterval(runScan, 30);
+    runScan();
+  } else {
+    isSimRunning = false;
+    clearInterval(simTimerId);
+    document.getElementById('btnSimToggle').textContent = '▶ シミュ開始';
+    document.getElementById('btnSimToggle').classList.remove('sim-active');
+    const stRun = document.getElementById('stRun');
+    stRun.textContent = 'STOP';
+    stRun.className = 'status-pill pill-stop';
+    renderLadder();
+    updateSimPanelState();
+  }
+}
+
+function getBit(dev) {
+  if (!dev) return false;
+  if (dev.startsWith('X')) return !!plc.X[dev];
+  if (dev.startsWith('Y')) return !!plc.Y[dev];
+  if (dev.startsWith('M')) return !!plc.M[dev];
+  if (dev.startsWith('T')) return !!(plc.T[dev] && plc.T[dev].done);
+  if (dev.startsWith('C')) return !!(plc.C[dev] && plc.C[dev].done);
+  return false;
+}
+
+function setBit(dev, val) {
+  if (!dev) return;
+  if (dev.startsWith('Y')) plc.Y[dev] = !!val;
+  else if (dev.startsWith('M') && !dev.startsWith('M8')) plc.M[dev] = !!val;
+}
+
+function getWord(tok) {
+  if (!tok) return 0;
+  if (tok.startsWith('K')) return parseInt(tok.slice(1), 10) || 0;
+  if (tok.startsWith('D')) return plc.D[tok] || 0;
+  if (tok.startsWith('T')) return (plc.T[tok] ? plc.T[tok].val : 0);
+  if (tok.startsWith('C')) return (plc.C[tok] ? plc.C[tok].val : 0);
+  return parseInt(tok, 10) || 0;
+}
+
+function setWord(dev, val) {
+  if (dev && dev.startsWith('D')) plc.D[dev] = Math.trunc(val);
+}
+
+function evalContact(cell, r, c) {
+  if (cell.type === 'hline') return true;
+  if (cell.type === 'no') return getBit(cell.arg1);
+  if (cell.type === 'nc') return !getBit(cell.arg1);
+  if (cell.type === 'p_up' || cell.type === 'p_dn') {
+    const key = `${r}_${c}_${cell.arg1}`;
+    const cur = getBit(cell.arg1);
+    const prev = !!plc.prevContact[key];
+    plc.prevContact[key] = cur;
+    return cell.type === 'p_up' ? (cur && !prev) : (!cur && prev);
+  }
+  if (cell.type === 'cmp') {
+    const v1 = getWord(cell.arg2);
+    const v2 = getWord(cell.arg3);
+    if (cell.arg1 === '=') return v1 === v2;
+    if (cell.arg1 === '>') return v1 > v2;
+    if (cell.arg1 === '<') return v1 < v2;
+  }
+  return false;
+}
+
+function runScan() {
+  const now = performance.now();
+  const dt = now - plc.lastTickTime;
+  const elapsed = now - plc.simStartTime;
+  plc.lastTickTime = now;
+
+  // Special Relays (Mitsubishi FX Compatible)
+  plc.M['M8000'] = true;
+  plc.M['M8002'] = plc.firstScan;
+  plc.M['M8011'] = (Math.floor(elapsed / 5) % 2) === 0;
+  plc.M['M8012'] = (Math.floor(elapsed / 50) % 2) === 0;
+  plc.M['M8013'] = (Math.floor(elapsed / 500) % 2) === 0;
+  plc.M['M8014'] = (Math.floor(elapsed / 30000) % 2) === 0;
+
+  // Initialize node power & cell conduct matrices
+  plc.nodePower = Array.from({ length: ROWS }, () => Array(COLS + 1).fill(false));
+  plc.cellConduct = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+
+  // Left power rail is always ON
+  for (let r = 0; r < ROWS; r++) plc.nodePower[r][0] = true;
+
+  // Pre-evaluate contact conductivity for this scan
+  const condMatrix = Array.from({ length: ROWS }, () => Array(COLS - 1).fill(false));
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS - 1; c++) {
+      condMatrix[r][c] = evalContact(grid[r][c], r, c);
+    }
+  }
+
+  // Iterative power propagation across horizontal elements & vertical branches
+  let changed = true;
+  let guard = 0;
+  while (changed && guard < 100) {
+    changed = false;
+    guard++;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS - 1; c++) {
+        if (plc.nodePower[r][c] && condMatrix[r][c]) {
+          if (!plc.nodePower[r][c + 1]) {
+            plc.nodePower[r][c + 1] = true;
+            changed = true;
+          }
+          plc.cellConduct[r][c] = true;
+        }
+        // Vertical branch connects node (r, c+1) and (r+1, c+1)
+        if (grid[r][c].vline && r + 1 < ROWS) {
+          if (plc.nodePower[r][c + 1] && !plc.nodePower[r + 1][c + 1]) {
+            plc.nodePower[r + 1][c + 1] = true; changed = true;
+          } else if (plc.nodePower[r + 1][c + 1] && !plc.nodePower[r][c + 1]) {
+            plc.nodePower[r][c + 1] = true; changed = true;
+          }
+        }
+      }
+    }
+  }
+
+  // Execute Output Column (Col 10)
+  const cpuSpec = CPU_SPECS[document.getElementById('cpuSelect').value];
+  for (let r = 0; r < ROWS; r++) {
+    const cell = grid[r][COLS - 1];
+    if (cell.type === 'empty') continue;
+    const cond = plc.nodePower[r][COLS - 1];
+
+    if (cell.type === 'out') {
+      setBit(cell.arg1, cond);
+      plc.cellConduct[r][COLS - 1] = getBit(cell.arg1);
+    } else if (cell.type === 'set') {
+      if (cond) setBit(cell.arg1, true);
+      plc.cellConduct[r][COLS - 1] = getBit(cell.arg1);
+    } else if (cell.type === 'rst') {
+      if (cond) {
+        if (cell.arg1.startsWith('T')) plc.T[cell.arg1] = { val: 0, accMs: 0, done: false };
+        else if (cell.arg1.startsWith('C')) plc.C[cell.arg1] = { val: 0, done: false, prevIn: false };
+        else setBit(cell.arg1, false);
+      }
+      plc.cellConduct[r][COLS - 1] = cond;
+    } else if (cell.type === 'pls' || cell.type === 'plf') {
+      const k = `${r}_out_${cell.arg1}`;
+      const prev = !!plc.prevPulseOut[k];
+      plc.prevPulseOut[k] = cond;
+      const fire = cell.type === 'pls' ? (cond && !prev) : (!cond && prev);
+      setBit(cell.arg1, fire);
+      plc.cellConduct[r][COLS - 1] = fire;
+    } else if (cell.type === 'timer') {
+      const tNum = parseInt(cell.arg1.slice(1), 10) || 0;
+      const unitMs = (tNum <= cpuSpec.t100Max) ? 100 : 10;
+      const target = getWord(cell.arg2);
+      if (!plc.T[cell.arg1]) plc.T[cell.arg1] = { val: 0, accMs: 0, done: false };
+      if (cond) {
+        if (!plc.T[cell.arg1].done) {
+          plc.T[cell.arg1].accMs += dt;
+          plc.T[cell.arg1].val = Math.floor(plc.T[cell.arg1].accMs / unitMs);
+          if (plc.T[cell.arg1].val >= target) {
+            plc.T[cell.arg1].val = target;
+            plc.T[cell.arg1].done = true;
+          }
+        }
+      } else {
+        plc.T[cell.arg1] = { val: 0, accMs: 0, done: false };
+      }
+      plc.cellConduct[r][COLS - 1] = plc.T[cell.arg1].done;
+    } else if (cell.type === 'counter') {
+      const target = getWord(cell.arg2);
+      if (!plc.C[cell.arg1]) plc.C[cell.arg1] = { val: 0, done: false, prevIn: false };
+      if (cond && !plc.C[cell.arg1].prevIn) {
+        if (plc.C[cell.arg1].val < target) plc.C[cell.arg1].val++;
+        if (plc.C[cell.arg1].val >= target) plc.C[cell.arg1].done = true;
+      }
+      plc.C[cell.arg1].prevIn = cond;
+      plc.cellConduct[r][COLS - 1] = plc.C[cell.arg1].done;
+    } else if (cell.type === 'mov') {
+      if (cond) setWord(cell.arg2, getWord(cell.arg1));
+      plc.cellConduct[r][COLS - 1] = cond;
+    } else if (cell.type === 'add') {
+      if (cond) setWord(cell.arg3, getWord(cell.arg1) + getWord(cell.arg2));
+      plc.cellConduct[r][COLS - 1] = cond;
+    } else if (cell.type === 'sub') {
+      if (cond) setWord(cell.arg3, getWord(cell.arg1) - getWord(cell.arg2));
+      plc.cellConduct[r][COLS - 1] = cond;
+    }
+  }
+
+  plc.firstScan = false;
+  renderLadder();
+  updateSimPanelState();
+}
+
+// ============================================================================
+// Simulator Panel UI (v0.02: Separated DOM Creation & State Updates)
+// ============================================================================
+function toggleInputX(dev) {
+  plc.X[dev] = !plc.X[dev];
+  updateSimPanelState();
+}
+
+function stepEncoder(delta) {
+  if (!plc.C['C251']) plc.C['C251'] = { val: 0, done: false, prevIn: false };
+  plc.C['C251'].val += delta;
+  updateSimPanelState();
+}
+
+function rebuildSimIO() {
+  const xList = ['X0','X1','X2','X3','X4','X5'];
+  const yList = ['Y0','Y1','Y2','Y3'];
+  EXT_SLAVES.forEach(s => {
+    if (s.enabled) {
+      for (let i = 0; i < Math.min(4, s.inCount); i++) xList.push('X' + (s.band + i));
+      for (let i = 0; i < Math.min(4, s.outCount); i++) yList.push('Y' + (s.band + i));
+    }
+  });
+
+  document.getElementById('simInputs').innerHTML = xList.map(x =>
+    `<div class="io-btn" id="simBtn_${x}" data-dev="${x}" onmousedown="toggleInputX('${x}')">${x}</div>`
+  ).join('');
+
+  document.getElementById('simOutputs').innerHTML = yList.map(y =>
+    `<div class="io-lamp" id="simLamp_${y}" data-dev="${y}">${y}</div>`
+  ).join('');
+
+  const encEn = document.getElementById('encEnable').checked;
+  document.getElementById('simEncSection').style.display = encEn ? 'block' : 'none';
+
+  updateSimPanelState();
+}
+
+function updateSimPanelState() {
+  document.querySelectorAll('#simInputs .io-btn').forEach(el => {
+    const dev = el.getAttribute('data-dev');
+    el.classList.toggle('on', !!plc.X[dev]);
+  });
+
+  document.querySelectorAll('#simOutputs .io-lamp').forEach(el => {
+    const dev = el.getAttribute('data-dev');
+    el.classList.toggle('on', !!plc.Y[dev]);
+  });
+
+  document.getElementById('encValDisplay').textContent = plc.C['C251'] ? plc.C['C251'].val : 0;
+
+  // Monitor Table
+  let rows = '';
+  ['M8000','M8012','M8013'].forEach(m => {
+    rows += `<tr><td><b>${m}</b></td><td style="color:${plc.M[m]?'#1e70ff':'#64748b'};font-weight:bold;">${plc.M[m]?'ON':'OFF'}</td></tr>`;
+  });
+  Object.keys(plc.M).filter(k => !k.startsWith('M8')).sort().forEach(m => {
+    rows += `<tr><td>${m}</td><td style="color:${plc.M[m]?'#1e70ff':'#64748b'};font-weight:bold;">${plc.M[m]?'ON':'OFF'}</td></tr>`;
+  });
+  Object.keys(plc.T).sort().forEach(t => {
+    rows += `<tr><td>${t}</td><td>現在値: <b>${plc.T[t].val}</b> (${plc.T[t].done?'ON':'OFF'})</td></tr>`;
+  });
+  Object.keys(plc.C).sort().forEach(c => {
+    rows += `<tr><td>${c}</td><td>現在値: <b>${plc.C[c].val}</b> ${c==='C251'?'(エンコーダ)':`(${plc.C[c].done?'ON':'OFF'})`}</td></tr>`;
+  });
+  Object.keys(plc.D).sort().forEach(d => {
+    rows += `<tr><td>${d}</td><td><b>${plc.D[d]}</b></td></tr>`;
+  });
+  document.getElementById('simMonitorBody').innerHTML = rows;
+}
+
+// ============================================================================
+// 5 Learning Sample Circuits (v0.03)
+// ============================================================================
+function fillH(r, fromC, toC) {
+  for (let c = fromC; c <= toC; c++) grid[r][c].type = 'hline';
+}
+
+function loadSampleByKey(key) {
+  initGrid(18);
+  ROWS = 18;
+  plc.X = {};
+  const banner = document.getElementById('sampleBanner');
+  document.getElementById('sampleSelect').value = key;
+
+  if (key === 's1') {
+    // ① 自己保持＋点滅タイマー
+    grid[0][0] = { type:'no', arg1:'X0', arg2:'', arg3:'', vline:true };
+    grid[0][1] = { type:'nc', arg1:'X1', arg2:'', arg3:'', vline:false };
+    fillH(0, 2, 9);
+    grid[0][10] = { type:'out', arg1:'Y0', arg2:'', arg3:'', vline:false };
+    grid[1][0] = { type:'no', arg1:'Y0', arg2:'', arg3:'', vline:false };
+
+    grid[2][0] = { type:'no', arg1:'Y0', arg2:'', arg3:'', vline:false };
+    fillH(2, 1, 9);
+    grid[2][10] = { type:'timer', arg1:'T0', arg2:'K20', arg3:'', vline:false };
+
+    grid[3][0] = { type:'no', arg1:'T0', arg2:'', arg3:'', vline:false };
+    grid[3][1] = { type:'no', arg1:'M8013', arg2:'', arg3:'', vline:false };
+    fillH(3, 2, 9);
+    grid[3][10] = { type:'out', arg1:'Y1', arg2:'', arg3:'', vline:false };
+
+    banner.innerHTML = '<b>① 自己保持＋点滅タイマー：</b> 「▶シミュ開始」→ <b>X0</b> をONでY0が自己保持。2秒後(T0)に <b>Y1</b> が1秒点滅(M8013)。<b>X1</b> で停止。';
+  } else if (key === 's2') {
+    // ② パルス(PLS)＋カウンタ
+    grid[0][0] = { type:'no', arg1:'X0', arg2:'', arg3:'', vline:false };
+    fillH(0, 1, 9);
+    grid[0][10] = { type:'pls', arg1:'M0', arg2:'', arg3:'', vline:false };
+
+    grid[1][0] = { type:'no', arg1:'M0', arg2:'', arg3:'', vline:false };
+    fillH(1, 1, 9);
+    grid[1][10] = { type:'counter', arg1:'C0', arg2:'K5', arg3:'', vline:false };
+
+    grid[2][0] = { type:'no', arg1:'C0', arg2:'', arg3:'', vline:false };
+    fillH(2, 1, 9);
+    grid[2][10] = { type:'out', arg1:'Y0', arg2:'', arg3:'', vline:false };
+
+    grid[3][0] = { type:'no', arg1:'X1', arg2:'', arg3:'', vline:false };
+    fillH(3, 1, 9);
+    grid[3][10] = { type:'rst', arg1:'C0', arg2:'', arg3:'', vline:false };
+
+    banner.innerHTML = '<b>② パルス(PLS)＋カウンタ：</b> <b>X0</b> をON/OFFして5回押すと <b>C0</b> が満了して <b>Y0</b> が点灯。<b>X1</b> でカウンタを0にリセット。';
+  } else if (key === 's3') {
+    // ③ MOVでタイマー時間切替
+    grid[0][0] = { type:'no', arg1:'M8002', arg2:'', arg3:'', vline:false };
+    fillH(0, 1, 9);
+    grid[0][10] = { type:'mov', arg1:'K10', arg2:'D0', arg3:'', vline:false };
+
+    grid[1][0] = { type:'no', arg1:'X0', arg2:'', arg3:'', vline:false };
+    fillH(1, 1, 9);
+    grid[1][10] = { type:'mov', arg1:'K10', arg2:'D0', arg3:'', vline:false };
+
+    grid[2][0] = { type:'no', arg1:'X1', arg2:'', arg3:'', vline:false };
+    fillH(2, 1, 9);
+    grid[2][10] = { type:'mov', arg1:'K30', arg2:'D0', arg3:'', vline:false };
+
+    grid[3][0] = { type:'no', arg1:'X2', arg2:'', arg3:'', vline:false };
+    fillH(3, 1, 9);
+    grid[3][10] = { type:'timer', arg1:'T0', arg2:'D0', arg3:'', vline:false };
+
+    grid[4][0] = { type:'no', arg1:'T0', arg2:'', arg3:'', vline:false };
+    fillH(4, 1, 9);
+    grid[4][10] = { type:'out', arg1:'Y0', arg2:'', arg3:'', vline:false };
+
+    banner.innerHTML = '<b>③ MOVでタイマー時間切替：</b> <b>X0</b> でD0に1秒(K10)、<b>X1</b> で3秒(K30)を転送。<b>X2</b> をONにするとD0の秒数だけ待ってから <b>Y0</b> が点灯します。';
+  } else if (key === 's4') {
+    // ④ 加減算(+ / -)＋比較
+    grid[0][0] = { type:'p_up', arg1:'X0', arg2:'', arg3:'', vline:false };
+    fillH(0, 1, 9);
+    grid[0][10] = { type:'add', arg1:'D0', arg2:'K1', arg3:'D0', vline:false };
+
+    grid[1][0] = { type:'p_up', arg1:'X1', arg2:'', arg3:'', vline:false };
+    fillH(1, 1, 9);
+    grid[1][10] = { type:'sub', arg1:'D0', arg2:'K1', arg3:'D0', vline:false };
+
+    grid[2][0] = { type:'no', arg1:'X2', arg2:'', arg3:'', vline:false };
+    fillH(2, 1, 9);
+    grid[2][10] = { type:'mov', arg1:'K0', arg2:'D0', arg3:'', vline:false };
+
+    grid[3][0] = { type:'cmp', arg1:'>', arg2:'D0', arg3:'K2', vline:false };
+    fillH(3, 1, 9);
+    grid[3][10] = { type:'out', arg1:'Y0', arg2:'', arg3:'', vline:false };
+
+    banner.innerHTML = '<b>④ 加減算(+ / -)＋比較：</b> <b>X0</b> をONにするたびD0が+1、<b>X1</b> で-1。右下モニタのD0が3以上(>K2)になると <b>Y0</b> 点灯。<b>X2</b> で0クリア。';
+  } else if (key === 's5') {
+    // ⑤ エンコーダ(C251)位置判定
+    grid[0][0] = { type:'cmp', arg1:'>', arg2:'C251', arg3:'K10', vline:false };
+    fillH(0, 1, 9);
+    grid[0][10] = { type:'out', arg1:'Y0', arg2:'', arg3:'', vline:false };
+
+    grid[1][0] = { type:'cmp', arg1:'>', arg2:'C251', arg3:'K20', vline:false };
+    fillH(1, 1, 9);
+    grid[1][10] = { type:'out', arg1:'Y1', arg2:'', arg3:'', vline:false };
+
+    grid[2][0] = { type:'no', arg1:'X2', arg2:'', arg3:'', vline:false };
+    fillH(2, 1, 9);
+    grid[2][10] = { type:'rst', arg1:'C251', arg2:'', arg3:'', vline:false };
+
+    banner.innerHTML = '<b>⑤ エンコーダ(C251)位置判定：</b> 右パネルの「エンコーダ模擬」で <b>+10 / +1</b> を押すと、10超で <b>Y0</b>、20超で <b>Y1</b> が点灯。<b>X2</b> で原点リセット。';
+  }
+
+  selR = 0; selC = 0;
+  markUnconverted();
+  updateSimPanelState();
+}
+
+// ============================================================================
+// Keyboard Shortcuts (Mitsubishi GX Works2 Style)
+// ============================================================================
+document.addEventListener('keydown', e => {
+  const modalOpen = document.getElementById('cmdModal').classList.contains('show');
+  if (modalOpen) {
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+    else if (e.key === 'Enter') { e.preventDefault(); applyModal(); }
+    return;
+  }
+  if (!document.getElementById('view-ladder').classList.contains('active')) return;
+
+  if (e.key === 'ArrowRight') { e.preventDefault(); selectCell(selR, selC + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); selectCell(selR, selC - 1); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); selectCell(selR + 1, selC); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); selectCell(selR - 1, selC); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteCell(); }
+  else if (e.key === 'Enter') { e.preventDefault(); editCurrentCell(); }
+  else if (e.key === 'F4') { e.preventDefault(); convertLadder(); }
+  else if (e.key === 'F5') { e.preventDefault(); openCmdModal(e.shiftKey ? 'p_up' : 'no'); }
+  else if (e.key === 'F6') { e.preventDefault(); openCmdModal(e.shiftKey ? 'p_dn' : 'nc'); }
+  else if (e.key === 'F7') { e.preventDefault(); openCmdModal('out'); }
+  else if (e.key === 'F8') { e.preventDefault(); openCmdModal('app'); }
+  else if (e.key === 'F9') { e.preventDefault(); e.shiftKey ? toggleVLine() : insertHLine(); }
+});
+
+// Init
+loadSampleByKey('s1');
+renderPinTable();
+renderExtTable();
+rebuildSimIO();
+</script>
+</body>
+</html>
